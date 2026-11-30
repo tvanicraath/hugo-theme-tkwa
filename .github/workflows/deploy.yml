@@ -35,7 +35,8 @@ jobs:
         with:
           hugo-version: latest
           extended: true
-      - uses: actions/configure-pages@v5
+      - id: pages
+        uses: actions/configure-pages@v5
       - name: Build exampleSite for GitHub Pages
         run: hugo -s exampleSite --themesDir ../.. --theme "${GITHUB_REPOSITORY#*/}" --baseURL "${{ steps.pages.outputs.base_url }}/" --panicOnWarning --printPathWarnings
       - uses: actions/upload-pages-artifact@v3
