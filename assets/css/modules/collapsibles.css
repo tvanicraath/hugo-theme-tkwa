@@ -1,0 +1,241 @@
+/* ==========================================================================
+   TKWA Module: Universal Entries, Collapsibles & Spoilers
+   Native <details> with compile-time duration estimates and No-JS interpolation.
+   ========================================================================== */
+
+/* --- Universal Entry Card (publications, works, repertoire, programmes) --- */
+.entry-card {
+  margin-top: var(--space-lg);
+  padding-bottom: var(--space-xs);
+}
+
+.entry-card + .entry-card {
+  margin-top: var(--space-xl);
+}
+
+.entry-title {
+  font-size: var(--step-2);
+  margin: 0 0 0.25rem;
+}
+
+.entry-meta {
+  font-family: var(--font-serif);
+  font-size: var(--step-0);
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin: 0 0 0.4rem;
+}
+
+.entry-actions {
+  font-size: var(--step--1);
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.entry-links {
+  display: inline;
+  margin-right: 0.45rem;
+}
+
+.entry-card .entry-details {
+  display: inline;
+  margin-top: 0;
+}
+
+.entry-details > .collapsible-summary {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: baseline;
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+}
+
+.entry-details > .collapsible-content {
+  display: block;
+  width: 100%;
+  font-size: var(--step-0);
+  line-height: var(--leading-body);
+  color: var(--text-primary);
+}
+
+.entry-details[open]::details-content {
+  display: block;
+}
+
+/* --- Shared Collapsible Details --- */
+.wrap-collapsible {
+  margin-top: var(--space-sm);
+}
+
+.c-rich-text > .wrap-collapsible + .wrap-collapsible,
+.wrap-collapsible + .wrap-collapsible {
+  margin-top: 0.45rem;
+}
+
+.collapsible-title {
+  font-size: var(--step-1);
+  margin: 0 0 0.35rem;
+}
+
+.collapsible-details {
+  display: block;
+}
+
+.collapsible-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-serif);
+  font-size: var(--step-0);
+  font-weight: 600;
+  color: var(--accent-secondary);
+  padding: 0.1rem 0.2rem 0.1rem 0;
+  user-select: none;
+  transition: color var(--dur-fast) ease;
+}
+
+.collapsible-summary::-webkit-details-marker {
+  display: none;
+}
+
+.collapsible-summary:hover {
+  color: var(--accent-secondary-hover);
+}
+
+.collapsible-summary::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-top: 4.5px solid transparent;
+  border-bottom: 4.5px solid transparent;
+  border-left: 6px solid currentColor;
+  transition: transform 220ms var(--ease-out);
+}
+
+.collapsible-details[open] > .collapsible-summary::before,
+.collapsible-details.is-opening > .collapsible-summary::before {
+  transform: rotate(90deg);
+}
+
+.collapsible-details.is-closing > .collapsible-summary::before {
+  transform: rotate(0deg);
+}
+
+.collapsible-content {
+  overflow: hidden;
+  margin-top: 0.45rem;
+  border-radius: var(--radius-md) var(--radius-md) var(--radius-lg) var(--radius-lg);
+  background: var(--bg-card);
+  border-bottom: 3px solid var(--border-strong);
+}
+
+.collapsible-inner {
+  padding: 0.85rem 1.25rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.collapsible-inner > :first-child {
+  margin-top: 0;
+}
+
+.collapsible-inner > :last-child {
+  margin-bottom: 0;
+}
+
+/* --- Spoiler Card --- */
+.spoiler {
+  margin: var(--space-md) 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.spoiler-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-serif);
+  font-size: var(--step-0);
+  font-weight: 500;
+  color: var(--text-heading);
+  user-select: none;
+}
+
+.spoiler-summary::-webkit-details-marker {
+  display: none;
+}
+
+.spoiler-summary::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-top: 4.5px solid transparent;
+  border-bottom: 4.5px solid transparent;
+  border-left: 6px solid var(--accent-icon);
+  transition: transform 220ms var(--ease-out);
+}
+
+.spoiler[open] > .spoiler-summary::before,
+.spoiler.is-opening > .spoiler-summary::before {
+  transform: rotate(90deg);
+}
+
+.spoiler.is-closing > .spoiler-summary::before {
+  transform: rotate(0deg);
+}
+
+.spoiler-content {
+  overflow: hidden;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.spoiler-inner {
+  padding: 0.75rem 1rem 0.9rem;
+}
+
+.spoiler-inner > :first-child {
+  margin-top: 0;
+}
+
+.spoiler-inner > :last-child {
+  margin-bottom: 0;
+}
+
+/* --- Pure CSS No-JS Smooth Disclosure (modern browsers, disabled once JS boots) --- */
+@supports (interpolate-size: allow-keywords) {
+  html:not([data-js="1"]) .collapsible-details,
+  html:not([data-js="1"]) .spoiler {
+    interpolate-size: allow-keywords;
+  }
+
+  html:not([data-js="1"]) .collapsible-details::details-content,
+  html:not([data-js="1"]) .spoiler::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      height var(--tkwa-close-ms, 220ms) var(--ease-in),
+      opacity var(--tkwa-close-ms, 220ms) ease,
+      content-visibility var(--tkwa-close-ms, 220ms) allow-discrete;
+  }
+
+  html:not([data-js="1"]) .collapsible-details[open]::details-content,
+  html:not([data-js="1"]) .spoiler[open]::details-content {
+    height: auto;
+    opacity: 1;
+    transition:
+      height var(--tkwa-open-ms, 300ms) var(--ease-out),
+      opacity var(--tkwa-open-ms, 300ms) ease,
+      content-visibility var(--tkwa-open-ms, 300ms) allow-discrete;
+  }
+}

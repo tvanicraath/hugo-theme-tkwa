@@ -1,0 +1,24 @@
+{{- /* TKWA Opt-In Client-Side Search Box */ -}}
+<div class="search-box" role="search">
+  <div class="search-field">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="m20 20-3.5-3.5"/>
+    </svg>
+    <input
+      id="searchInput"
+      class="search-input"
+      type="search"
+      placeholder="Search…"
+      autocomplete="off"
+      aria-label="Search site"
+      data-search-index="{{ "index.json" | relURL }}"
+    >
+    <button type="button" id="searchClear" class="search-clear" aria-label="Clear search" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M18 6 6 18M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+  <ul id="searchResults" class="search-results" aria-live="polite"></ul>
+</div>

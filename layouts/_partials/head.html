@@ -1,0 +1,165 @@
+{{- /*
+  TKWA Document <head>
+  Zero-FOUC theme init, SEO/OG/Twitter/JSON-LD metadata, optional local fonts,
+  and per-page tree-shaken CSS bundling.
+*/ -}}
+{{- $is404 := eq .Kind "404" -}}
+{{- $isProd := and (not $is404) (or (eq hugo.Environment "production") (eq (getenv "HUGO_ENV") "production") (eq site.Params.env "production")) -}}
+{{- $resolvedTitle := partial "page-title.html" . -}}
+{{- $pageTitle := cond .IsHome (site.Params.homePageTitle | default site.Title) (cond $is404 (printf "%s | %s" (site.Params.notFoundHeading | default "404 — Page Not Found") site.Title) (cond (ne $resolvedTitle "") (printf "%s | %s" $resolvedTitle site.Title) site.Title)) -}}
+{{- $rawDesc := .Description | default (.Summary | plainify | truncate 160) | default (site.Params.description | markdownify | plainify) -}}
+{{- $desc := $rawDesc | htmlUnescape | strings.TrimSpace | replaceRE `\s+` " " -}}
+{{- $authorName := site.Title -}}
+{{- with site.Params.author -}}
+  {{- if reflect.IsMap . -}}
+    {{- $authorName = .name | default site.Title -}}
+  {{- else -}}
+    {{- $authorName = string . -}}
+  {{- end -}}
+{{- end -}}
+{{- $ogImage := "" -}}
+{{- $ogRes := "" -}}
+{{- with .Params.cover -}}
+  {{- $raw := string . -}}
+  {{- $ogRes = partial "resolve-image.html" (dict "page" $ "src" $raw) -}}
+  {{- if and (not $ogRes) (or (hasPrefix $raw "http://") (hasPrefix $raw "https://") (hasPrefix $raw "/")) -}}
+    {{- $ogImage = $raw | absURL -}}
+  {{- end -}}
+{{- else -}}
+  {{- with site.Params.profileImage -}}
+    {{- $ogRes = resources.Get (strings.TrimPrefix "/" .) -}}
+    {{- if not $ogRes -}}
+      {{- $ogImage = . | absURL -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if $ogRes -}}
+  {{- $sub := $ogRes.MediaType.SubType -}}
+  {{- if or (eq $sub "svg") (eq $sub "gif") -}}
+    {{- $ogImage = $ogRes.Permalink -}}
+  {{- else -}}
+    {{- $ogImage = ($ogRes.Fit "1200x630 jpg q82").Permalink -}}
+  {{- end -}}
+{{- end -}}
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $pageTitle }}</title>
+{{- with $desc }}
+<meta name="description" content="{{ . }}">
+{{- end }}
+{{- if and (not $is404) .Permalink }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+{{- if $isProd }}
+<meta name="robots" content="index, follow">
+{{- else }}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}
+{{- with site.Params.google_site_verification }}
+<meta name="google-site-verification" content="{{ . }}">
+{{- end }}
+<meta name="color-scheme" content="light dark">
+
+{{- if not $is404 }}
+{{- /* Open Graph & Twitter Cards */ -}}
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ $pageTitle }}">
+{{- with $desc }}
+<meta property="og:description" content="{{ . }}">
+{{- end }}
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+{{- with $ogImage }}
+<meta property="og:image" content="{{ . }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ . }}">
+{{- else }}
+<meta name="twitter:card" content="summary">
+{{- end }}
+<meta name="twitter:title" content="{{ $pageTitle }}">
+{{- with $desc }}
+<meta name="twitter:description" content="{{ . }}">
+{{- end }}
+{{- if and .IsPage (not .Date.IsZero) }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+{{- if and .IsPage (not .Lastmod.IsZero) }}
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+
+{{- /* Structured JSON-LD for Search Engines & LLMs */ -}}
+{{- $sameAs := slice -}}
+{{- with site.Params.social -}}
+  {{- range $k, $v := . -}}
+    {{- if and (ne $k "_merge") $v -}}
+      {{- $sv := string $v -}}
+      {{- if or (hasPrefix $sv "http://") (hasPrefix $sv "https://") -}}
+        {{- $sameAs = $sameAs | append $sv -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $person := dict "@type" "Person" "name" $authorName "url" site.Home.Permalink -}}
+{{- if gt (len $sameAs) 0 -}}
+  {{- $person = merge $person (dict "sameAs" $sameAs) -}}
+{{- end -}}
+{{- $ld := dict -}}
+{{- if .IsHome -}}
+  {{- $ld = dict
+    "@context" "https://schema.org"
+    "@type" "WebSite"
+    "name" site.Title
+    "url" .Permalink
+    "author" $person
+  -}}
+{{- else if .IsPage -}}
+  {{- $ld = dict
+    "@context" "https://schema.org"
+    "@type" (cond (not .Date.IsZero) "Article" "WebPage")
+    "headline" $resolvedTitle
+    "name" $resolvedTitle
+    "url" .Permalink
+    "author" (dict "@type" "Person" "name" $authorName "url" site.Home.Permalink)
+    "isPartOf" (dict "@type" "WebSite" "name" site.Title "url" site.Home.Permalink)
+  -}}
+  {{- if not .Date.IsZero -}}
+    {{- $ld = merge $ld (dict "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- end -}}
+  {{- if not .Lastmod.IsZero -}}
+    {{- $ld = merge $ld (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- end -}}
+{{- else -}}
+  {{- $ld = dict
+    "@context" "https://schema.org"
+    "@type" "CollectionPage"
+    "name" $resolvedTitle
+    "url" .Permalink
+    "isPartOf" (dict "@type" "WebSite" "name" site.Title "url" site.Home.Permalink)
+  -}}
+{{- end -}}
+{{- if $desc -}}
+  {{- $ld = merge $ld (dict "description" $desc) -}}
+{{- end -}}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- end }}
+
+{{- /* Zero-FOUC Pre-Paint Theme Initialization (must run before styles) */ -}}
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t)}else if(matchMedia('(prefers-color-scheme:dark)').matches){document.documentElement.setAttribute('data-theme','dark')}}catch(e){}</script>
+<noscript><style>.theme-toggle,.email-obfuscate{display:none!important}</style></noscript>
+
+{{- partial "site-favicon.html" . -}}
+
+{{- with .OutputFormats.Get "RSS" }}
+<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="{{ site.Title }}">
+{{- end }}
+
+{{- partialCached "head-fonts.html" site "tkwa-fonts" -}}
+{{- partial "head-styles.html" . -}}
+
+{{- range site.Params.custom_css }}
+<link rel="stylesheet" href="{{ . | relURL }}">
+{{- end }}
+{{- range .Params.custom_css }}
+<link rel="stylesheet" href="{{ . | relURL }}">
+{{- end }}

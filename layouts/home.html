@@ -1,0 +1,22 @@
+{{ define "main" }}
+<article class="c-rich-text">
+  {{- .Content -}}
+  {{- if not .Content -}}
+    {{- $pages := site.RegularPages -}}
+    {{- if $pages -}}
+    <section class="archive-list" aria-label="Recent entries">
+      <ul class="archive-entries">
+        {{- range first 10 $pages }}
+        <li class="archive-entry">
+          {{- if not .Date.IsZero }}
+          <time class="archive-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (site.Params.postDateFormat | default "2006-Jan-02") }}</time>
+          {{- end }}
+          <a class="archive-title" href="{{ .RelPermalink }}">{{ partial "page-title.html" . }}</a>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end -}}
+  {{- end -}}
+</article>
+{{ end }}

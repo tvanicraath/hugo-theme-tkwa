@@ -1,0 +1,9 @@
+{{- /* TKWA Native <details> Table of Contents (opt-in via toc = true) */ -}}
+{{- if and .Params.toc (in .TableOfContents "<li") -}}
+<details class="toc" open>
+  <summary>Table of Contents</summary>
+  <div class="toc-content">
+    {{- .TableOfContents -}}
+  </div>
+</details>
+{{- end -}}

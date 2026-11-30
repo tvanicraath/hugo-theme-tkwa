@@ -1,0 +1,18 @@
+{{- /*
+  TKWA Deferred SRI-Fingerprinted JS Bundle + Conditional Search Module
+*/ -}}
+{{- $cfg := partial "resolve-config.html" . -}}
+{{- $coreJS := slice
+  (resources.Get "js/theme-toggle.js")
+  (resources.Get "js/email-obfuscation.js")
+  (resources.Get "js/collapsible-anchor.js")
+  (resources.Get "js/scroll-progress.js")
+  | resources.Concat "js/tkwa.js"
+  | minify
+  | fingerprint "sha384"
+-}}
+<script src="{{ $coreJS.RelPermalink }}" integrity="{{ $coreJS.Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{- if and $cfg.search (ne $cfg.sidebar "spotlight") -}}
+  {{- $searchJS := resources.Get "js/search.js" | minify | fingerprint "sha384" -}}
+<script type="module" src="{{ $searchJS.RelPermalink }}" integrity="{{ $searchJS.Data.Integrity }}" crossorigin="anonymous"></script>
+{{- end -}}

@@ -1,0 +1,126 @@
+/* ==========================================================================
+   TKWA Module: Section Archive Lists & Pagination
+   Loaded strictly on non-home list/section pages.
+   ========================================================================== */
+
+.archive-list {
+  margin-top: var(--space-lg);
+}
+
+.archive-year-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem 1.75rem;
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 640px) {
+  .archive-year-group {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+.archive-year {
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  font-weight: 500;
+  color: var(--accent-primary);
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .archive-year {
+    position: sticky;
+    top: var(--shell-pad-block);
+  }
+}
+
+.archive-entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.archive-entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.2rem 1rem;
+  align-items: baseline;
+}
+
+.archive-date {
+  font-family: var(--font-serif);
+  font-size: var(--step--1);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.archive-title {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  font-weight: 500;
+}
+
+.archive-desc {
+  grid-column: 2;
+  margin: 0.15rem 0 0;
+  font-size: var(--step--1);
+  color: var(--text-secondary);
+}
+
+/* --- Pagination --- */
+.pagination {
+  list-style: none;
+  margin: var(--space-lg) 0 0;
+  padding: var(--space-md) 0 0;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  font-family: var(--font-serif);
+  font-size: var(--step--1);
+}
+
+.page-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.page-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.page-link:hover,
+.page-link:focus-visible {
+  background: var(--bg-card);
+  color: var(--accent-primary);
+}
+
+.page-item.active .page-link {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-secondary);
+  font-weight: 600;
+}
+
+.page-item.disabled .page-link,
+.page-item.disabled span {
+  color: var(--text-muted);
+  opacity: 0.5;
+  pointer-events: none;
+}

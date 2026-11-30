@@ -1,0 +1,12 @@
+{{- /*
+  TKWA Shared Obfuscated Email Markup
+  Base64-encodes user and domain with exact ch width reservation (zero CLS) + <noscript> fallback.
+  Input: dict "user" $user "domain" $domain
+*/ -}}
+{{- $u := .user | default "" -}}
+{{- $d := .domain | default "" -}}
+{{- if and $u $d -}}
+  {{- $ch := add (len $u) (add 1 (len $d)) -}}
+<a class="email-obfuscate" href="#" data-p1="{{ $u | base64Encode }}" data-p2="{{ $d | base64Encode }}" style="--email-ch:{{ $ch }}ch">[email&nbsp;protected]</a><noscript><span class="email-noscript">{{ $u }}&#32;[at]&#32;{{ replace $d "." " [dot] " }}</span></noscript>
+{{- end -}}
+{{- /* chomp trailing newline */ -}}

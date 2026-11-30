@@ -1,0 +1,9 @@
+sora:
+  name: "Sora Takahashi"
+  url: "https://example.org/"
+  email: "sora@example.org"
+
+mina:
+  name: "Mina Lindqvist"
+  url: "https://example.org/collaborators/mina"
+  email: "mina@example.org"

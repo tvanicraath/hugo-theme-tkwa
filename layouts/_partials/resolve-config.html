@@ -1,0 +1,102 @@
+{{- /*
+  TKWA Unified 5-Level Config Cascade (Memoized per page via .Store)
+  Precedence (most specific first):
+    1. Page .Params
+    2. Non-home .Ancestors (nearest parent _index.md up to root)
+    3. [params.types.<lower .Type>]
+    4. [params.sections.<lower .Section>]
+    5. Global site.Params
+*/ -}}
+{{- $cached := .Store.Get "tkwa.cfg" -}}
+{{- if $cached -}}
+  {{- return $cached -}}
+{{- end -}}
+
+{{- $sources := slice .Params -}}
+{{- range .Ancestors -}}
+  {{- if not .IsHome -}}
+    {{- $sources = $sources | append .Params -}}
+  {{- end -}}
+{{- end -}}
+
+{{- with site.Params.types -}}
+  {{- with index . (lower $.Type) -}}
+    {{- $sources = $sources | append . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- with site.Params.sections -}}
+  {{- with index . (lower $.Section) -}}
+    {{- $sources = $sources | append . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $sources = $sources | append site.Params -}}
+
+{{- /* Resolve scalar settings */ -}}
+{{- $statusTitle := "" -}}
+{{- $spacing := "" -}}
+{{- $reading := "" -}}
+{{- $search := false -}}
+{{- $searchSeen := false -}}
+
+{{- range $src := $sources -}}
+  {{- if reflect.IsMap $src -}}
+    {{- if and (not $statusTitle) (isset $src "statustitle") -}}
+      {{- $v := string (index $src "statustitle") -}}
+      {{- if $v -}}{{- $statusTitle = $v -}}{{- end -}}
+    {{- end -}}
+    {{- if and (not $spacing) (isset $src "spacing") -}}
+      {{- $v := lower (string (index $src "spacing")) -}}
+      {{- if or (eq $v "compact") (eq $v "default") (eq $v "relaxed") -}}
+        {{- $spacing = $v -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if not $reading -}}
+      {{- $rv := "" -}}
+      {{- if isset $src "readingmode" -}}
+        {{- $rv = lower (string (index $src "readingmode")) -}}
+      {{- else if isset $src "reading" -}}
+        {{- $rv = lower (string (index $src "reading")) -}}
+      {{- end -}}
+      {{- if or (eq $rv "default") (eq $rv "book") -}}
+        {{- $reading = $rv -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if not $searchSeen -}}
+      {{- if isset $src "search" -}}
+        {{- $search = not (not (index $src "search")) -}}
+        {{- $searchSeen = true -}}
+      {{- else if isset $src "fuse" -}}
+        {{- $search = not (not (index $src "fuse")) -}}
+        {{- $searchSeen = true -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if not $statusTitle -}}{{- $statusTitle = "Status" -}}{{- end -}}
+{{- if not $spacing -}}{{- $spacing = "default" -}}{{- end -}}
+{{- if not $reading -}}{{- $reading = "default" -}}{{- end -}}
+
+{{- /* Resolve extensible feature maps */ -}}
+{{- $sidebarCfg := partial "features/sidebar-config.html" (dict "sources" $sources "page" .) -}}
+{{- $branchRaw := partial "resolve-feature.html" (dict "sources" $sources "key" "branch") -}}
+{{- $branch := partial "features/branch-config.html" $branchRaw -}}
+
+{{- $paperRaw := partial "resolve-feature.html" (dict "sources" $sources "key" "paper") -}}
+{{- $paper := partial "features/paper-config.html" $paperRaw -}}
+
+{{- $cfg := dict
+  "sidebar" $sidebarCfg.mode
+  "sidebarCfg" $sidebarCfg
+  "statusTitle" $statusTitle
+  "spacing" $spacing
+  "reading" $reading
+  "search" $search
+  "branch" $branch
+  "paper" $paper
+-}}
+
+{{- .Store.Set "tkwa.cfg" $cfg -}}
+{{- return $cfg -}}

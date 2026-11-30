@@ -1,0 +1,22 @@
+{{- /*
+  TKWA Shortcode: back
+  Contextual return link resolving site.GetPage + optional #anchor.
+  Usage: {{< back "works#archive" "all works" >}}
+*/ -}}
+{{- $input := .Get 0 | default "" -}}
+{{- $label := .Get 1 | default "" -}}
+{{- $path := $input -}}
+{{- $anchor := "" -}}
+{{- if in $input "#" -}}
+  {{- $parts := split $input "#" -}}
+  {{- $path = index $parts 0 -}}
+  {{- $anchor = printf "#%s" (index $parts 1) -}}
+{{- end -}}
+{{- $href := "" -}}
+{{- with site.GetPage $path -}}
+  {{- $href = printf "%s%s" .RelPermalink $anchor -}}
+{{- else -}}
+  {{- $href = printf "%s%s" ($path | relURL) $anchor -}}
+{{- end -}}
+
+<p class="back-link"><a href="{{ $href }}">← Back{{ with $label }} to {{ . }}{{ end }}</a></p>

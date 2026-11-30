@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" width="640" height="370">
+  <rect width="640" height="370" fill="#f7fafc"/>
+  <rect x="24" y="24" width="592" height="322" rx="12" fill="#ebf5f2" stroke="#b7dbd0" stroke-width="2"/>
+  <path d="M90 310 Q250 220 520 72" stroke="#027a56" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M210 238 C172 184 188 124 242 106 C264 156 248 214 210 238 Z" fill="#3a967b" opacity="0.9"/>
+  <path d="M312 182 C366 164 422 186 442 238 C388 250 334 228 312 182 Z" fill="#2c726e" opacity="0.85"/>
+  <path d="M398 134 C370 84 394 46 446 42 C458 92 436 122 398 134 Z" fill="#9a722a" opacity="0.85"/>
+  <text x="64" y="88" font-family="Georgia, serif" font-size="28" fill="#025740">Field Notes — Folio IV</text>
+  <text x="64" y="118" font-family="Georgia, serif" font-size="15" fill="#9d3072">Cotton Rag Herbarium &amp; Algorithmic Plates</text>
+</svg>

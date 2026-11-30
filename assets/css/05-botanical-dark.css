@@ -1,0 +1,92 @@
+/* ==========================================================================
+   TKWA Core Layer 5: Botanical Dark Palette
+   Supports explicit html[data-theme="dark"] AND No-JS prefers-color-scheme.
+   ========================================================================== */
+
+html[data-theme="dark"] {
+  --bg-page: #141a16;
+  --bg-card: #1b241e;
+  --bg-elevated: #222e26;
+  --bg-code: #18201b;
+  --bg-hover: #213026;
+  --bg-glass: rgba(20, 26, 22, 0.86);
+  --bg-mark: rgba(137, 189, 147, 0.2);
+  --bg-table-head: #1d2821;
+
+  --text-primary: #dce0da;
+  --text-secondary: #adb8ae;
+  --text-muted: #8b998e;
+  --text-strong: #eef3ec;
+  --text-heading: #e4ede4;
+
+  --accent-primary: #89bd93;
+  --accent-hover: #a7d4b0;
+  --accent-secondary: #c5a85a;
+  --accent-secondary-hover: #dbc27b;
+  --accent-icon: #73a87e;
+  --accent-icon-hover: #a7d4b0;
+
+  --border-subtle: #2c3a30;
+  --border-strong: #628c6b;
+  --border-hairline: rgba(137, 189, 147, 0.14);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --spotlight-image-border: #3a4f40;
+  --spotlight-image-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+
+  --selection-bg: #365941;
+  --selection-fg: #eef3ec;
+
+  --focus-ring: #89bd93;
+  --anchor-pulse-bg: rgba(137, 189, 147, 0.22);
+
+  --botanical-opacity: 0.09;
+  --botanical-filter: brightness(1.65) saturate(0.75);
+  --paper-opacity: 0.075;
+  --paper-blend: screen;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --bg-page: #141a16;
+    --bg-card: #1b241e;
+    --bg-elevated: #222e26;
+    --bg-code: #18201b;
+    --bg-hover: #213026;
+    --bg-glass: rgba(20, 26, 22, 0.86);
+    --bg-mark: rgba(137, 189, 147, 0.2);
+    --bg-table-head: #1d2821;
+
+    --text-primary: #dce0da;
+    --text-secondary: #adb8ae;
+    --text-muted: #8b998e;
+    --text-strong: #eef3ec;
+    --text-heading: #e4ede4;
+
+    --accent-primary: #89bd93;
+    --accent-hover: #a7d4b0;
+    --accent-secondary: #c5a85a;
+    --accent-secondary-hover: #dbc27b;
+    --accent-icon: #73a87e;
+    --accent-icon-hover: #a7d4b0;
+
+    --border-subtle: #2c3a30;
+    --border-strong: #628c6b;
+    --border-hairline: rgba(137, 189, 147, 0.14);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --spotlight-image-border: #3a4f40;
+    --spotlight-image-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+
+    --selection-bg: #365941;
+    --selection-fg: #eef3ec;
+
+    --focus-ring: #89bd93;
+    --anchor-pulse-bg: rgba(137, 189, 147, 0.22);
+
+    --botanical-opacity: 0.09;
+    --botanical-filter: brightness(1.65) saturate(0.75);
+    --paper-opacity: 0.075;
+    --paper-blend: screen;
+  }
+}

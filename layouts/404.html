@@ -1,0 +1,7 @@
+{{ define "main" }}
+<article class="c-rich-text">
+  <h1>{{ site.Params.notFoundHeading | default "404 — Page Not Found" }}</h1>
+  <p>{{ site.Params.notFoundText | default "The requested page could not be found." }}</p>
+  <p><a href="{{ site.Home.RelPermalink }}">← Return home</a></p>
+</article>
+{{ end }}

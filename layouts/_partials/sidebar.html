@@ -1,0 +1,97 @@
+{{- /*
+  TKWA Dual-Mode Sidebar ("profile" | "spotlight")
+  Auto-switches to spotlight when page front matter sets `cover` or `heading`.
+*/ -}}
+{{- $cfg := partial "resolve-config.html" . -}}
+
+{{- if eq $cfg.sidebar "spotlight" -}}
+  <div class="spotlight-sidebar">
+    {{- with .Params.cover -}}
+      {{- $raw := string . -}}
+      {{- $img := partial "resolve-image.html" (dict "page" $ "src" $raw) -}}
+      {{- $alt := $.Params.coverAlt | default ($.Params.heading | default $.Title | plainify) -}}
+      <div class="spotlight-cover">
+        {{- if $img -}}
+          {{- $sub := $img.MediaType.SubType -}}
+          {{- if or (eq $sub "svg") (eq $sub "gif") -}}
+            <img src="{{ $img.RelPermalink }}" alt="{{ $alt }}" decoding="async">
+          {{- else -}}
+            {{- $fit := $img.Fit "760x520 webp q82" -}}
+            <img src="{{ $fit.RelPermalink }}" width="{{ $fit.Width }}" height="{{ $fit.Height }}" alt="{{ $alt }}" decoding="async">
+          {{- end -}}
+        {{- else -}}
+          <img src="{{ $raw | relURL }}" alt="{{ $alt }}" decoding="async">
+        {{- end -}}
+      </div>
+    {{- end -}}
+
+    {{- with .Params.heading }}
+    <h1 class="spotlight-heading">{{ . | $.RenderString }}</h1>
+    {{- else }}
+    <h1 class="spotlight-heading">{{ .Title }}</h1>
+    {{- end }}
+
+    {{- with .Params.subtitle }}
+    <p class="spotlight-subtitle">{{ . | $.RenderString }}</p>
+    {{- end }}
+
+    {{- with .Params.meta }}
+    <div class="spotlight-meta">{{ . | $.RenderString }}</div>
+    {{- end }}
+
+    {{- if or .Params.status .Params.subheader }}
+    <hr class="spotlight-rule">
+    {{- end }}
+
+    {{- with .Params.status }}
+    <section class="spotlight-block" aria-label="{{ $cfg.statusTitle }}">
+      <h2 class="spotlight-block-title">{{ $cfg.statusTitle }}</h2>
+      <div class="spotlight-status">{{ . | $.RenderString }}</div>
+    </section>
+    {{- end }}
+
+    {{- with .Params.subheader }}
+    <section class="spotlight-block">
+      <h2 class="spotlight-block-title">{{ . | $.RenderString }}</h2>
+      {{- with $.Params.subheaderText }}
+      <div class="spotlight-subheader-text">{{ . | $.RenderString }}</div>
+      {{- end }}
+    </section>
+    {{- end }}
+  </div>
+{{- else -}}
+  {{- $size := int (site.Params.profileImageSize | default 184) -}}
+  <div class="sidebar-profile">
+    {{- with site.Params.profileImage -}}
+      {{- $raw := string . -}}
+      {{- $res := resources.Get (strings.TrimPrefix "/" $raw) -}}
+      {{- $alt := site.Title -}}
+      <a class="profile-image-link icon" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} home">
+        {{- if $res -}}
+          {{- $sub := $res.MediaType.SubType -}}
+          {{- if or (eq $sub "svg") (eq $sub "gif") -}}
+            <img class="profile-image" style="--profile-size:{{ $size }}px" src="{{ $res.RelPermalink }}" width="{{ $size }}" height="{{ $size }}" alt="{{ $alt }}" decoding="async">
+          {{- else -}}
+            {{- $dim := mul $size 2 -}}
+            {{- $fill := $res.Fill (printf "%dx%d webp q80" $dim $dim) -}}
+            <img class="profile-image" style="--profile-size:{{ $size }}px" src="{{ $fill.RelPermalink }}" width="{{ $size }}" height="{{ $size }}" alt="{{ $alt }}" decoding="async">
+          {{- end -}}
+        {{- else -}}
+          <img class="profile-image" style="--profile-size:{{ $size }}px" src="{{ $raw | relURL }}" width="{{ $size }}" height="{{ $size }}" alt="{{ $alt }}" decoding="async">
+        {{- end -}}
+      </a>
+    {{- end -}}
+
+    {{- if .IsHome }}
+    <h1 class="site-title"><a href="{{ site.Home.RelPermalink }}">{{ site.Params.homePageTitle | default site.Title }}</a></h1>
+    {{- else }}
+    <p class="site-title"><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a></p>
+    {{- end }}
+
+    {{- with site.Params.description }}
+    <div class="site-description">{{ . | $.RenderString (dict "display" "block") }}</div>
+    {{- end }}
+
+    {{- partial "site-navigation.html" . -}}
+  </div>
+{{- end -}}

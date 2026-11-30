@@ -1,0 +1,87 @@
+{{- /*
+  TKWA Selective Social Icon Renderer
+  Embeds strictly the icons configured in [params.social] via partialCached;
+  every unused icon in _partials/svg/ adds 0 bytes to the compiled HTML.
+*/ -}}
+{{- $social := site.Params.social -}}
+{{- if not $social -}}{{- return -}}{{- end -}}
+
+{{- $aliases := dict
+  "email"           "mail"
+  "scholar"         "googlescholar"
+  "google-scholar"  "googlescholar"
+  "google_scholar"  "googlescholar"
+  "semantic-scholar" "semanticscholar"
+  "semantic_scholar" "semanticscholar"
+  "stackoverflow"   "stack-overflow"
+  "stack_overflow"  "stack-overflow"
+  "producthunt"     "product-hunt"
+  "product_hunt"    "product-hunt"
+  "ko-fi"           "kofi"
+  "ko_fi"           "kofi"
+  "website"         "globe"
+  "web"             "globe"
+  "bsky"            "bluesky"
+  "ig"              "instagram"
+  "yt"              "youtube"
+  "gh"              "github"
+  "tg"              "telegram"
+  "fb"              "facebook"
+-}}
+
+{{- $labels := dict
+  "500px"           "500px"
+  "arxiv"           "arXiv"
+  "dblp"            "DBLP"
+  "github"          "GitHub"
+  "gitlab"          "GitLab"
+  "googlescholar"   "Google Scholar"
+  "kofi"            "Ko-fi"
+  "linkedin"        "LinkedIn"
+  "mail"            "Email"
+  "orcid"           "ORCID"
+  "product-hunt"    "Product Hunt"
+  "qq"              "QQ"
+  "researchgate"    "ResearchGate"
+  "rss"             "RSS"
+  "semanticscholar" "Semantic Scholar"
+  "soundcloud"      "SoundCloud"
+  "sourcehut"       "SourceHut"
+  "stack-overflow"  "Stack Overflow"
+  "tiktok"          "TikTok"
+  "wechat"          "WeChat"
+  "whatsapp"        "WhatsApp"
+  "x"               "X"
+  "youtube"         "YouTube"
+-}}
+
+{{- $valid := slice -}}
+{{- range $key, $val := $social -}}
+  {{- $rawKey := lower (string $key) -}}
+  {{- if and (ne $rawKey "_merge") $val -}}
+    {{- $k := index $aliases $rawKey | default $rawKey -}}
+    {{- $svgPath := printf "_partials/svg/%s-line.svg" $k -}}
+    {{- $legacyPath := printf "partials/svg/%s-line.svg" $k -}}
+    {{- if or (templates.Exists $svgPath) (templates.Exists $legacyPath) -}}
+      {{- $label := index $labels $k | default ($k | title) -}}
+      {{- $valid = $valid | append (dict "key" $k "label" $label "url" (string $val)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if eq (len $valid) 0 -}}{{- return -}}{{- end -}}
+{{- $valid = sort $valid "key" -}}
+
+<div class="social-links{{ if gt (len $valid) 4 }} social-links--stacked{{ end }}" aria-label="Social links">
+  {{- range $item := $valid -}}
+    {{- $href := $item.url -}}
+    {{- if and (eq $item.key "mail") (not (hasPrefix $href "mailto:")) -}}
+      {{- $href = printf "mailto:%s" $href -}}
+    {{- end -}}
+    {{- $isHttp := or (hasPrefix $href "http://") (hasPrefix $href "https://") -}}
+    <a class="social-link icon" href="{{ $href }}" title="{{ $item.label }}" aria-label="{{ $item.label }}"
+      {{- if $isHttp }} target="_blank" rel="me noopener noreferrer"{{ end -}}>
+      {{- partialCached (printf "svg/%s-line.svg" $item.key) . (printf "svg-%s" $item.key) -}}
+    </a>
+  {{- end -}}
+</div>

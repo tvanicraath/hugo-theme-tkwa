@@ -1,0 +1,7 @@
+{{- /*
+  TKWA Shortcode: email
+  Base64-obfuscated mailto link with exact ch width reservation (zero CLS) + <noscript> fallback.
+  Usage: {{< email user="alice" domain="example.org" >}}
+*/ -}}
+{{- partial "obfuscated-email.html" (dict "user" (.Get "user" | default "") "domain" (.Get "domain" | default "")) -}}
+{{- /* chomp trailing newline */ -}}

@@ -1,0 +1,79 @@
+{{- /*
+  TKWA Optional Self-Hosted Local Font Loader ([params.fonts])
+  Supports sans, serif, mono keys; woff2/woff/otf/ttf; SHA-384 fingerprinting +
+  <link rel="preload" as="font"> for primary sans/serif faces, or inline base64
+  data URIs when embed = true. Emits 0 bytes when [params.fonts] is unset.
+*/ -}}
+{{- $fonts := site.Params.fonts -}}
+{{- if not $fonts -}}{{- return -}}{{- end -}}
+
+{{- $preloads := slice -}}
+{{- $rules := slice -}}
+{{- $vars := slice -}}
+
+{{- $fallbacks := dict
+  "sans" `system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans", "Segoe UI", Roboto, sans-serif`
+  "serif" `"Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "Iowan Old Style", Cambria, Georgia, serif`
+  "mono" `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`
+-}}
+
+{{- $fmtMap := dict
+  ".woff2" (dict "fmt" "woff2" "mime" "font/woff2")
+  ".woff"  (dict "fmt" "woff"  "mime" "font/woff")
+  ".otf"   (dict "fmt" "opentype" "mime" "font/otf")
+  ".ttf"   (dict "fmt" "truetype" "mime" "font/ttf")
+-}}
+
+{{- range $slot := slice "sans" "serif" "mono" -}}
+  {{- with index $fonts $slot -}}
+    {{- if eq (printf "%T" .) "string" -}}
+      {{- $vars = $vars | append (printf `--font-%s:%s;` $slot .) -}}
+    {{- else -}}
+    {{- $faces := cond (reflect.IsSlice .) . (slice .) -}}
+    {{- $primaryFamily := "" -}}
+    {{- range $idx, $face := $faces -}}
+      {{- if reflect.IsMap $face -}}
+        {{- $family := $face.family | default "" -}}
+        {{- $src := $face.src | default "" -}}
+        {{- if and $family $src -}}
+          {{- if not $primaryFamily -}}{{- $primaryFamily = $family -}}{{- end -}}
+          {{- $weight := $face.weight | default "400" -}}
+          {{- $style := $face.style | default "normal" -}}
+          {{- $embed := not (not $face.embed) -}}
+          {{- $ext := lower (path.Ext $src) -}}
+          {{- $meta := index $fmtMap $ext | default (dict "fmt" "woff2" "mime" "font/woff2") -}}
+          {{- $res := resources.Get (strings.TrimPrefix "/" $src) -}}
+          {{- $url := "" -}}
+          {{- if $res -}}
+            {{- if $embed -}}
+              {{- $url = printf "data:%s;base64,%s" $meta.mime ($res.Content | base64Encode) -}}
+            {{- else -}}
+              {{- $fp := $res | fingerprint "sha384" -}}
+              {{- $url = $fp.RelPermalink -}}
+              {{- if and (eq $idx 0) (or (eq $slot "sans") (eq $slot "serif")) -}}
+                {{- $preloads = $preloads | append (dict "href" $fp.RelPermalink "mime" $meta.mime) -}}
+              {{- end -}}
+            {{- end -}}
+          {{- else -}}
+            {{- $url = $src | relURL -}}
+            {{- if and (eq $idx 0) (or (eq $slot "sans") (eq $slot "serif")) -}}
+              {{- $preloads = $preloads | append (dict "href" $url "mime" $meta.mime) -}}
+            {{- end -}}
+          {{- end -}}
+          {{- $rules = $rules | append (printf `@font-face{font-family:"%s";src:url("%s") format("%s");font-weight:%v;font-style:%s;font-display:swap}` $family $url $meta.fmt $weight $style) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if $primaryFamily -}}
+      {{- $vars = $vars | append (printf `--font-%s:"%s",%s;` $slot $primaryFamily (index $fallbacks $slot)) -}}
+    {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range $preloads }}
+<link rel="preload" href="{{ .href }}" as="font" type="{{ .mime }}" crossorigin>
+{{- end }}
+{{- if or (gt (len $rules) 0) (gt (len $vars) 0) }}
+<style>{{ delimit $rules "" | safeCSS }}{{ if gt (len $vars) 0 }}:root{ {{- delimit $vars "" | safeCSS -}} }{{ end }}</style>
+{{- end }}

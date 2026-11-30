@@ -1,0 +1,47 @@
+{{- $cfg := partial "resolve-config.html" . -}}
+{{- $lang := site.Language.Locale | default site.Language.Lang | default "en" -}}
+<!DOCTYPE html>
+<html lang="{{ $lang }}">
+<head>
+  {{- partial "head.html" . -}}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <button type="button" class="theme-toggle" role="switch" aria-checked="false" aria-label="Switch to dark theme" title="Toggle light and dark theme">
+    <span class="theme-toggle-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </span>
+    <span class="theme-toggle-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </span>
+    <span class="theme-toggle-thumb" aria-hidden="true"></span>
+  </button>
+
+  {{- $sb := $cfg.sidebarCfg -}}
+  <div class="site-shell">
+    <header class="site-sidebar" data-align="{{ $sb.align }}" data-mobile-align="{{ $sb.mobileAlign }}"
+      {{- with $sb.imageAlign }} data-image-align="{{ . }}"{{ end -}}
+      {{- with $sb.mobileImageAlign }} data-mobile-image-align="{{ . }}"{{ end -}}>
+      {{- block "sidebar" . }}{{ partial "sidebar.html" . }}{{ end -}}
+    </header>
+
+    <main id="main-content" class="site-main" tabindex="-1"
+      {{- if ne $cfg.spacing "default" }} data-spacing="{{ $cfg.spacing }}"{{ end -}}
+      {{- if ne $cfg.reading "default" }} data-reading="{{ $cfg.reading }}"{{ end -}}>
+      {{- block "main" . }}{{ end -}}
+    </main>
+
+    <footer class="site-footer">
+      {{- block "footer" . }}{{ end -}}
+    </footer>
+
+    <aside class="site-aside" aria-label="Site information" data-align="{{ $sb.align }}" data-mobile-align="{{ $sb.mobileAlign }}">
+      {{- block "aside" . }}{{ partial "aside.html" . }}{{ end -}}
+    </aside>
+  </div>
+
+  {{- partial "features/page-chrome.html" . -}}
+  {{- partial "site-scripts.html" . -}}
+</body>
+</html>

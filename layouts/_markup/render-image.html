@@ -1,0 +1,23 @@
+{{- /*
+  TKWA CLS-Free Markdown Image Render Hook
+  Resolves page/global resources to emit explicit width/height and lazy/async loading.
+*/ -}}
+{{- $dest := .Destination -}}
+{{- $u := urls.Parse $dest -}}
+{{- $src := $dest -}}
+{{- $img := "" -}}
+{{- if not $u.IsAbs -}}
+  {{- $img = partial "resolve-image.html" (dict "page" (.PageInner | default .Page) "src" $u.Path) -}}
+  {{- if $img -}}
+    {{- $src = $img.RelPermalink -}}
+  {{- else -}}
+    {{- $src = $dest | safeURL -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ $src }}"
+  alt="{{ .PlainText }}"
+  {{- with .Title }} title="{{ . }}"{{ end -}}
+  {{- if and $img (ne $img.MediaType.SubType "svg") }} width="{{ $img.Width }}" height="{{ $img.Height }}"{{ end }}
+  loading="lazy"
+  decoding="async">
+{{- /* chomp trailing newline */ -}}

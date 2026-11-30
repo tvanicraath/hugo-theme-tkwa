@@ -1,0 +1,113 @@
+/* ==========================================================================
+   TKWA Module: Chroma Code Highlighting (Light Archive + Botanical Dark)
+   Loaded strictly on pages containing fenced code, highlight shortcode, or code=true.
+   ========================================================================== */
+
+.highlight {
+  margin: var(--space-md) 0;
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.highlight pre {
+  margin: 0;
+}
+
+.chroma {
+  --syn-comment: #647872;
+  --syn-keyword: #8b2863;
+  --syn-func: #01694b;
+  --syn-string: #2b6b52;
+  --syn-number: #8a5a18;
+  --syn-op: #2c6278;
+  --syn-attr: #1c5c58;
+  --syn-del: #a8283b;
+  --syn-ins: #027a56;
+  --syn-err: #b91c1c;
+  background-color: var(--bg-code);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .chroma {
+  --syn-comment: #7e9484;
+  --syn-keyword: #d5b268;
+  --syn-func: #89bd93;
+  --syn-string: #a7d4b0;
+  --syn-number: #d797b6;
+  --syn-op: #8fb8c9;
+  --syn-attr: #b7d7c5;
+  --syn-del: #e28b8b;
+  --syn-ins: #89bd93;
+  --syn-err: #f08a8a;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .chroma {
+    --syn-comment: #7e9484;
+    --syn-keyword: #d5b268;
+    --syn-func: #89bd93;
+    --syn-string: #a7d4b0;
+    --syn-number: #d797b6;
+    --syn-op: #8fb8c9;
+    --syn-attr: #b7d7c5;
+    --syn-del: #e28b8b;
+    --syn-ins: #89bd93;
+    --syn-err: #f08a8a;
+  }
+}
+
+.chroma .lntable {
+  display: table;
+  width: 100%;
+  border-spacing: 0;
+  border: 0;
+  margin: 0;
+}
+
+.chroma .lntd {
+  border: 0;
+  padding: 0;
+  vertical-align: top;
+}
+
+.chroma .lnt,
+.chroma .ln {
+  user-select: none;
+  margin-right: 0.75rem;
+  color: var(--text-muted);
+}
+
+.chroma .hl {
+  display: block;
+  width: 100%;
+  background-color: var(--bg-hover);
+}
+
+/* --- Semantic Chroma Token Mapping --- */
+.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+
+.chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt {
+  color: var(--syn-keyword);
+  font-weight: 500;
+}
+
+.chroma .nf, .chroma .fm, .chroma .nc, .chroma .nd, .chroma .nt { color: var(--syn-func); }
+
+.chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2,
+.chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss {
+  color: var(--syn-string);
+}
+
+.chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo {
+  color: var(--syn-number);
+}
+
+.chroma .o, .chroma .ow { color: var(--syn-op); }
+.chroma .na, .chroma .nb, .chroma .nv { color: var(--syn-attr); }
+.chroma .gd { color: var(--syn-del); }
+.chroma .gi { color: var(--syn-ins); }
+.chroma .err { color: var(--syn-err); }

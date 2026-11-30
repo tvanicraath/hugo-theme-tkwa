@@ -1,0 +1,17 @@
+{{- /*
+  TKWA Build-Time MathML Render Hook (Zero-JS)
+  Compiles Goldmark passthrough math ($...$, $$...$$, \(...\), \[...\]) into native HTML5 <math>.
+*/ -}}
+{{- $opts := dict
+  "output" "mathml"
+  "displayMode" (eq .Type "block")
+  "throwOnError" false
+-}}
+{{- with try (transform.ToMath .Inner $opts) -}}
+  {{- with .Err -}}
+    {{- warnf "TKWA math render warning on %s: %s" $.Page.Path . -}}
+    <code>{{ $.Inner }}</code>
+  {{- else -}}
+    {{- .Value -}}
+  {{- end -}}
+{{- end -}}

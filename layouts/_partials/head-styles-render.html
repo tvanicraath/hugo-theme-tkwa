@@ -1,0 +1,28 @@
+{{- /*
+  TKWA Cached CSS Compiler (partialCached)
+  Concatenates the 5 core layers + only active feature modules,
+  minifying and either inlining or emitting SHA-384 <link>.
+*/ -}}
+{{- $bundle := slice
+  (resources.Get "css/01-tokens.css")
+  (resources.Get "css/02-base.css")
+  (resources.Get "css/03-layout.css")
+  (resources.Get "css/04-components.css")
+  (resources.Get "css/05-botanical-dark.css")
+-}}
+
+{{- range .mods -}}
+  {{- with resources.Get (printf "css/modules/%s.css" .) -}}
+    {{- $bundle = $bundle | append . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $outName := printf "css/tkwa-%s.css" .key -}}
+{{- $css := $bundle | resources.Concat $outName | minify -}}
+
+{{- if .inline -}}
+<style>{{ $css.Content | safeCSS }}</style>
+{{- else -}}
+  {{- $fp := $css | fingerprint "sha384" -}}
+<link rel="stylesheet" href="{{ $fp.RelPermalink }}" integrity="{{ $fp.Data.Integrity }}" crossorigin="anonymous">
+{{- end -}}

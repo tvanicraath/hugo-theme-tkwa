@@ -1,0 +1,141 @@
+/* ==========================================================================
+   TKWA Core Layer 3: Responsive Two-Column CSS Grid Shell
+   Mobile-first stack (sidebar -> main -> footer -> aside);
+   Desktop >= 768px asymmetric right-aligned sticky sidebar + 65ch measure.
+   ========================================================================== */
+
+.site-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  max-width: var(--shell-max-width);
+  margin: 0 auto;
+  padding: var(--shell-pad-block) var(--shell-pad-inline);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "sidebar"
+    "main"
+    "footer"
+    "aside";
+  row-gap: var(--space-lg);
+}
+
+.site-sidebar {
+  grid-area: sidebar;
+  position: relative;
+  z-index: 10;
+  text-align: var(--sb-text, left);
+}
+
+.site-main {
+  grid-area: main;
+  min-width: 0;
+}
+
+.site-footer {
+  grid-area: footer;
+  min-width: 0;
+}
+
+.site-footer:empty {
+  display: none;
+}
+
+.site-aside {
+  grid-area: aside;
+  position: relative;
+  z-index: 1;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border-hairline);
+  text-align: var(--sb-text, left);
+}
+
+/* --- Responsive Sidebar Alignment Tokens --- */
+.site-sidebar[data-mobile-align="left"],
+.site-aside[data-mobile-align="left"] { --sb-align: flex-start; --sb-text: left; }
+
+.site-sidebar[data-mobile-align="center"],
+.site-aside[data-mobile-align="center"] { --sb-align: center; --sb-text: center; }
+
+.site-sidebar[data-mobile-align="right"],
+.site-aside[data-mobile-align="right"] { --sb-align: flex-end; --sb-text: right; }
+
+.site-sidebar[data-mobile-image-align="left"] { --sb-img-align: flex-start; }
+.site-sidebar[data-mobile-image-align="center"] { --sb-img-align: center; }
+.site-sidebar[data-mobile-image-align="right"] { --sb-img-align: flex-end; }
+
+/* --- Desktop Two-Column Composition --- */
+@media (min-width: 768px) {
+  .site-sidebar[data-align="left"],
+  .site-aside[data-align="left"] { --sb-align: flex-start; --sb-text: left; }
+
+  .site-sidebar[data-align="center"],
+  .site-aside[data-align="center"] { --sb-align: center; --sb-text: center; }
+
+  .site-sidebar[data-align="right"],
+  .site-aside[data-align="right"] { --sb-align: flex-end; --sb-text: right; }
+
+  .site-sidebar:not([data-image-align]) { --sb-img-align: auto; }
+  .site-sidebar[data-image-align="left"] { --sb-img-align: flex-start; }
+  .site-sidebar[data-image-align="center"] { --sb-img-align: center; }
+  .site-sidebar[data-image-align="right"] { --sb-img-align: flex-end; }
+
+  .site-shell {
+    grid-template-columns: minmax(260px, 1fr) minmax(0, var(--measure));
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "sidebar main"
+      "aside   main"
+      "aside   footer";
+    column-gap: clamp(2.25rem, 5vw, 4.75rem);
+    row-gap: var(--space-md);
+    align-items: start;
+  }
+
+  .site-sidebar {
+    position: sticky;
+    top: var(--shell-pad-block);
+    justify-self: end;
+    width: 100%;
+    max-width: 24rem;
+    text-align: var(--sb-text, right);
+  }
+
+  .site-main {
+    padding-top: 0.2rem;
+  }
+
+  .site-aside {
+    align-self: end;
+    justify-self: end;
+    width: 100%;
+    max-width: 24rem;
+    text-align: var(--sb-text, right);
+    padding-top: var(--space-md);
+    border-top: 0;
+  }
+}
+
+/* Keep aside comfortably pinned near viewport bottom on tall screens */
+@media (min-width: 768px) and (min-height: 680px) {
+  .site-aside {
+    position: sticky;
+    bottom: var(--shell-pad-block);
+  }
+}
+
+@media print {
+  .site-shell {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  .site-sidebar,
+  .site-aside {
+    position: static;
+    text-align: left;
+    max-width: none;
+  }
+}

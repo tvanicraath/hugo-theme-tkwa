@@ -1,0 +1,93 @@
+{{- /*
+  TKWA Feature Normalizer: Dual-Mode Sidebar & Responsive Alignment ([sidebar])
+  Resolves across the 5-level cascade (most specific first):
+    - mode:             "profile" | "spotlight" (auto-detects "spotlight" if cover/heading set)
+    - align:            "left" | "center" | "right" (desktop >= 768px)
+    - mobileAlign:      "left" | "center" | "right" (small screen single-col < 768px)
+    - imageAlign:       optional override for photo/cover only on desktop
+    - mobileImageAlign: optional override for photo/cover only on small screens
+
+  Supports both structured [sidebar] maps and flat keys (sidebar, sidebarAlign,
+  sidebarMobileAlign, sidebarImageAlign, sidebarMobileImageAlign).
+*/ -}}
+{{- $sources := .sources -}}
+{{- $page := .page -}}
+{{- $seen := newScratch -}}
+{{- $vals := newScratch -}}
+
+{{- range $src := $sources -}}
+  {{- if reflect.IsMap $src -}}
+    {{- /* 1. Structured [sidebar] table or string shorthand (sidebar = "spotlight") */ -}}
+    {{- if isset $src "sidebar" -}}
+      {{- $sb := index $src "sidebar" -}}
+      {{- if reflect.IsMap $sb -}}
+        {{- range $k, $v := $sb -}}
+          {{- $nk := lower (replace (string $k) "_" "") -}}
+          {{- if not ($seen.Get $nk) -}}
+            {{- $vals.Set $nk (lower (strings.TrimSpace (string $v))) -}}
+            {{- $seen.Set $nk true -}}
+          {{- end -}}
+        {{- end -}}
+      {{- else -}}
+        {{- $sv := lower (strings.TrimSpace (string $sb)) -}}
+        {{- if and (not ($seen.Get "mode")) (or (eq $sv "profile") (eq $sv "spotlight")) -}}
+          {{- $vals.Set "mode" $sv -}}
+          {{- $seen.Set "mode" true -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- /* 2. Flat scalar aliases (sidebarAlign, sidebarMobileAlign, etc.) */ -}}
+    {{- range $pair := slice
+      (dict "src" "sidebaralign"            "dst" "align")
+      (dict "src" "sidebarmobilealign"      "dst" "mobilealign")
+      (dict "src" "sidebarimagealign"       "dst" "imagealign")
+      (dict "src" "sidebarmobileimagealign" "dst" "mobileimagealign")
+    -}}
+      {{- if and (not ($seen.Get $pair.dst)) (isset $src $pair.src) -}}
+        {{- $vals.Set $pair.dst (lower (strings.TrimSpace (string (index $src $pair.src)))) -}}
+        {{- $seen.Set $pair.dst true -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Validate & default mode */ -}}
+{{- $mode := $vals.Get "mode" | default "" -}}
+{{- if and (ne $mode "profile") (ne $mode "spotlight") -}}
+  {{- if or $page.Params.cover $page.Params.heading -}}
+    {{- $mode = "spotlight" -}}
+  {{- else -}}
+    {{- $mode = "profile" -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $validAligns := slice "left" "center" "right" -}}
+
+{{- $align := $vals.Get "align" | default "" -}}
+{{- if not (in $validAligns $align) -}}
+  {{- $align = cond (eq $mode "spotlight") "center" "right" -}}
+{{- end -}}
+
+{{- $mobileAlign := $vals.Get "mobilealign" | default "" -}}
+{{- if not (in $validAligns $mobileAlign) -}}
+  {{- $mobileAlign = "center" -}}
+{{- end -}}
+
+{{- $imageAlign := $vals.Get "imagealign" | default "" -}}
+{{- if not (in $validAligns $imageAlign) -}}
+  {{- $imageAlign = "" -}}
+{{- end -}}
+
+{{- $mobileImageAlign := $vals.Get "mobileimagealign" | default "" -}}
+{{- if not (in $validAligns $mobileImageAlign) -}}
+  {{- $mobileImageAlign = "" -}}
+{{- end -}}
+
+{{- return (dict
+  "mode" $mode
+  "align" $align
+  "mobileAlign" $mobileAlign
+  "imageAlign" $imageAlign
+  "mobileImageAlign" $mobileImageAlign
+) -}}

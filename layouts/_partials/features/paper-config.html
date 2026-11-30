@@ -1,0 +1,39 @@
+{{- /*
+  TKWA Feature Normalizer: Cotton Rag Paper Grain ([paper])
+  Opt-in: show defaults to false unless explicitly enabled or any [paper] key is set.
+*/ -}}
+{{- $v := .values -}}
+{{- $seen := .seen -}}
+
+{{- $show := false -}}
+{{- if index $seen "show" -}}
+  {{- $show = not (not (index $v "show")) -}}
+{{- else if gt (len $seen) 0 -}}
+  {{- $show = true -}}
+{{- end -}}
+
+{{- $grain := "cotton" -}}
+{{- if index $seen "grain" -}}
+  {{- $g := lower (strings.TrimSpace (string (index $v "grain"))) -}}
+  {{- if or (eq $g "laid") (eq $g "washi") (eq $g "linen") -}}
+    {{- $grain = "laid" -}}
+  {{- else if or (eq $g "fine") (eq $g "vellum") -}}
+    {{- $grain = "fine" -}}
+  {{- else -}}
+    {{- $grain = "cotton" -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $opacity := "" -}}
+{{- if index $seen "opacity" -}}
+  {{- $o := float (index $v "opacity") -}}
+  {{- if lt $o 0.01 -}}{{- $o = 0.01 -}}{{- end -}}
+  {{- if gt $o 0.25 -}}{{- $o = 0.25 -}}{{- end -}}
+  {{- $opacity = printf "%.3f" $o -}}
+{{- end -}}
+
+{{- return (dict
+  "show" $show
+  "grain" $grain
+  "opacity" $opacity
+) -}}

@@ -1,0 +1,27 @@
+{{- /*
+  TKWA Site Aside (Social links + copyright/attribution)
+  Suppresses social-follow on spotlight pages so focus stays on the featured work.
+*/ -}}
+{{- $cfg := partial "resolve-config.html" . -}}
+{{- $showAttr := true -}}
+{{- if isset site.Params "showattribution" -}}
+  {{- $showAttr = not (not site.Params.showattribution) -}}
+{{- end -}}
+{{- $themeName := site.Params.themeName | default "TKWA" -}}
+
+<div class="aside-card">
+  {{- if ne $cfg.sidebar "spotlight" -}}
+    {{- partial "social-follow.html" . -}}
+  {{- end -}}
+
+  {{- if or site.Copyright $showAttr }}
+  <div class="aside-attribution">
+    {{- with site.Copyright }}
+    <p>{{ . | safeHTML }}</p>
+    {{- end }}
+    {{- if $showAttr }}
+    <p>Built with <a href="https://gohugo.io/" rel="noopener">Hugo</a> &amp; <a href="https://github.com/tvanicraath/hugo-theme-tkwa" rel="noopener">{{ $themeName }}</a>.</p>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>

@@ -1,0 +1,175 @@
+/* ==========================================================================
+   TKWA Module: Embedded PDF Viewer
+   Loaded strictly when the pdf shortcode is used.
+   Desktop: sleek top action bar + responsive <object> viewer.
+   Mobile / touch / non-PDF browsers: clean editorial document card (0 empty space).
+   ========================================================================== */
+
+.pdf-reader {
+  margin: var(--space-md) 0;
+}
+
+.pdf-reader-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.85rem 1.05rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.pdf-reader-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.pdf-reader-icon {
+  width: 1.55rem;
+  height: 1.55rem;
+  flex-shrink: 0;
+  color: var(--accent-icon);
+}
+
+.pdf-reader-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.pdf-reader-title {
+  font-family: var(--font-serif);
+  font-size: var(--step-0);
+  font-weight: 600;
+  color: var(--text-heading);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.pdf-reader-file {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.pdf-reader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pdf-reader-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  font-weight: 500;
+  line-height: 1.3;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-strong);
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.pdf-reader-btn:hover,
+.pdf-reader-btn:focus-visible {
+  background: var(--bg-hover);
+  border-color: var(--accent-primary);
+  color: var(--accent-hover);
+}
+
+.pdf-reader-btn--primary {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--bg-page);
+}
+
+.pdf-reader-btn--primary:hover,
+.pdf-reader-btn--primary:focus-visible {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--bg-page);
+}
+
+.pdf-reader-object {
+  display: block;
+  width: 100%;
+  height: min(85vh, 1000px);
+  border: 1px solid var(--border-subtle);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: var(--bg-elevated);
+}
+
+/* Desktop with active embed: connect toolbar cleanly to top of viewer */
+@media (min-width: 768px) and (pointer: fine) {
+  .pdf-reader:not(.pdf-reader--no-embed) .pdf-reader-card {
+    padding: 0.55rem 0.9rem;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+  }
+
+  .pdf-reader:not(.pdf-reader--no-embed) .pdf-reader-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+/* Mobile, touch devices, or browsers reporting no inline PDF viewer */
+.pdf-reader--no-embed .pdf-reader-object {
+  display: none;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .pdf-reader-object {
+    display: none;
+  }
+
+  .pdf-reader-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1.15rem;
+  }
+
+  .pdf-reader-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .pdf-reader-btn {
+    padding: 0.6rem 0.9rem;
+  }
+}
+
+.pdf-reader-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+
+.pdf-reader-fallback p {
+  margin: 0;
+}
+
+@media print {
+  .pdf-reader-object,
+  .pdf-reader-actions {
+    display: none !important;
+  }
+}

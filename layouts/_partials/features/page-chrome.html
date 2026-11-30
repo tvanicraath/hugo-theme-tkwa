@@ -1,0 +1,7 @@
+{{- /*
+  TKWA Page Chrome Aggregator
+  Invoked once in baseof.html immediately after .site-shell.
+*/ -}}
+{{- $cfg := partial "resolve-config.html" . -}}
+{{- partial "features/branch.html" $cfg -}}
+{{- partial "features/paper.html" $cfg -}}

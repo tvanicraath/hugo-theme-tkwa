@@ -1,0 +1,71 @@
+{{ define "main" }}
+{{- $cfg := partial "resolve-config.html" . -}}
+{{- $isSpotlight := eq $cfg.sidebar "spotlight" -}}
+<article>
+  {{- if and (not $isSpotlight) (not .Params.hideTitle) .Title }}
+  <header class="page-header">
+    <h1 class="page-title">{{ .Title }}</h1>
+  </header>
+  {{- end }}
+
+  {{- with .Content }}
+  <div class="c-rich-text">
+    {{- . -}}
+  </div>
+  {{- end }}
+
+  {{- if or (ne $cfg.sidebar "spotlight") .Params.showList -}}
+  {{- $pag := .Paginator -}}
+  {{- if gt (len $pag.Pages) 0 }}
+  <section class="archive-list" aria-label="Entries">
+    {{- $hasDated := false -}}
+    {{- range $pag.Pages -}}
+      {{- if not .Date.IsZero -}}{{- $hasDated = true -}}{{- end -}}
+    {{- end -}}
+
+    {{- if $hasDated -}}
+      {{- range $pag.Pages.GroupByDate "2006" }}
+      <div class="archive-year-group">
+        <h2 class="archive-year">{{ if eq .Key "0001" }}Other{{ else }}{{ .Key }}{{ end }}</h2>
+        <ul class="archive-entries">
+          {{- range .Pages }}
+          <li class="archive-entry">
+            {{- if not .Date.IsZero }}
+            <time class="archive-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+            {{- else }}
+            <span class="archive-date" aria-hidden="true">—</span>
+            {{- end }}
+            <a class="archive-title" href="{{ .RelPermalink }}">{{ partial "page-title.html" . }}</a>
+            {{- with .Description }}
+            <p class="archive-desc">{{ . }}</p>
+            {{- end }}
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    {{- else }}
+      <ul class="archive-entries">
+        {{- range $pag.Pages }}
+        <li class="archive-entry">
+          <span class="archive-date" aria-hidden="true">·</span>
+          <a class="archive-title" href="{{ .RelPermalink }}">{{ partial "page-title.html" . }}</a>
+          {{- with .Description }}
+          <p class="archive-desc">{{ . }}</p>
+          {{- end }}
+        </li>
+        {{- end }}
+      </ul>
+    {{- end }}
+  </section>
+  {{- end }}
+  {{- end }}
+</article>
+{{ end }}
+
+{{ define "footer" }}
+  {{- $cfg := partial "resolve-config.html" . -}}
+  {{- if or (ne $cfg.sidebar "spotlight") .Params.showList -}}
+    {{- partial "list-footer.html" . -}}
+  {{- end -}}
+{{ end }}

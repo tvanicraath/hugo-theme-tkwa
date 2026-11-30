@@ -1,0 +1,11 @@
+{{- /*
+  TKWA Shortcode: gallery
+  Responsive 2- or 3-column CSS Grid for photography, prints, or figures.
+  Usage: {{< gallery cols="2" >}}...{{< /gallery >}}
+*/ -}}
+{{- $rawCols := cond .IsNamedParams (.Get "cols") (.Get 0) -}}
+{{- $cols := int ($rawCols | default 2) -}}
+{{- $colClass := cond (eq $cols 3) " tkwa-gallery--cols-3" " tkwa-gallery--cols-2" -}}
+<div class="tkwa-gallery{{ $colClass }}">
+  {{- .Inner -}}
+</div>

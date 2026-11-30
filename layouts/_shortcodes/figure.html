@@ -1,0 +1,65 @@
+{{- /*
+  TKWA Shortcode: figure
+  Semantic <figure>/<figcaption> converting raster images to 2x WebP with proportional
+  width/height attributes and lazy/async loading.
+  Usage: {{< figure src="..." caption="..." alt="..." width="480" >}}
+*/ -}}
+{{- $src := .Get "src" | default "" -}}
+{{- $caption := .Get "caption" | default (.Get "title" | default "") -}}
+{{- $alt := .Get "alt" | default ($caption | plainify) -}}
+{{- $widthArg := .Get "width" | default "" -}}
+{{- $link := .Get "link" | default "" -}}
+{{- $class := .Get "class" | default "" -}}
+
+{{- $img := partial "resolve-image.html" (dict "page" .Page "src" $src) -}}
+
+{{- $outSrc := $src | relURL -}}
+{{- $outW := 0 -}}
+{{- $outH := 0 -}}
+{{- $displayW := 0 -}}
+{{- if $widthArg -}}
+  {{- $wClean := replaceRE `[^0-9]` "" (string $widthArg) -}}
+  {{- if $wClean -}}{{- $displayW = int $wClean -}}{{- end -}}
+{{- end -}}
+
+{{- if $img -}}
+  {{- $sub := $img.MediaType.SubType -}}
+  {{- if or (eq $sub "svg") (eq $sub "gif") -}}
+    {{- $outSrc = $img.RelPermalink -}}
+    {{- if ne $sub "svg" -}}
+      {{- $outW = $img.Width -}}
+      {{- $outH = $img.Height -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $targetPx := $img.Width -}}
+    {{- if gt $displayW 0 -}}
+      {{- $twoX := mul $displayW 2 -}}
+      {{- if lt $twoX $img.Width -}}{{- $targetPx = $twoX -}}{{- end -}}
+    {{- else if gt $img.Width 1440 -}}
+      {{- $targetPx = 1440 -}}
+    {{- end -}}
+    {{- $proc := $img.Resize (printf "%dx webp q82" $targetPx) -}}
+    {{- $outSrc = $proc.RelPermalink -}}
+    {{- if gt $displayW 0 -}}
+      {{- $outW = $displayW -}}
+      {{- $outH = int (math.Round (mul (float $displayW) (div (float $proc.Height) (float $proc.Width)))) -}}
+    {{- else -}}
+      {{- $outW = $proc.Width -}}
+      {{- $outH = $proc.Height -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<figure{{ with $class }} class="{{ . }}"{{ end }}>
+  {{- if $link }}<a class="icon" href="{{ $link }}">{{ end -}}
+  <img src="{{ $outSrc }}"
+    alt="{{ $alt }}"
+    {{- if and (gt $outW 0) (gt $outH 0) }} width="{{ $outW }}" height="{{ $outH }}"{{ end -}}
+    {{- if and (gt $displayW 0) (eq $outW 0) }} width="{{ $displayW }}"{{ end }}
+    loading="lazy"
+    decoding="async">
+  {{- if $link }}</a>{{ end -}}
+  {{- with $caption }}
+  <figcaption>{{ . | $.Page.RenderString }}</figcaption>
+  {{- end }}
+</figure>

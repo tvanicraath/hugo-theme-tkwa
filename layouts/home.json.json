@@ -1,0 +1,21 @@
+{{- $items := slice -}}
+{{- range site.RegularPages -}}
+  {{- if not .Params.searchExclude -}}
+    {{- $plain := .Plain | strings.TrimSpace | replaceRE `\s+` " " -}}
+    {{- $summary := .Description | default (.Summary | plainify | truncate 180) -}}
+    {{- $dateStr := "" -}}
+    {{- if not .Date.IsZero -}}{{- $dateStr = .Date.Format "2006-01-02" -}}{{- end -}}
+    {{- $items = $items | append (dict
+      "title" (partial "page-title.html" .)
+      "permalink" .RelPermalink
+      "url" .Permalink
+      "section" .Section
+      "tags" (.Params.tags | default slice)
+      "categories" (.Params.categories | default slice)
+      "date" $dateStr
+      "summary" $summary
+      "contents" $plain
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- $items | jsonify -}}

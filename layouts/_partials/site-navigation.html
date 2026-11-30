@@ -1,0 +1,46 @@
+{{- /*
+  TKWA Primary Site Navigation + Optional RSS + Opt-In Search
+*/ -}}
+{{- $cfg := partial "resolve-config.html" . -}}
+{{- $mainMenu := site.Menus.main | default slice -}}
+{{- $hasMenu := gt (len $mainMenu) 0 -}}
+{{- $rss := .OutputFormats.Get "RSS" | default (site.Home.OutputFormats.Get "RSS") -}}
+{{- $hasSearch := $cfg.search -}}
+{{- if or $hasMenu $rss $hasSearch -}}
+<nav class="site-nav" aria-label="Main navigation">
+  {{- if or $hasMenu $rss }}
+  <ul class="site-nav-list">
+    {{- $curRel := .RelPermalink -}}
+    {{- range $mainMenu -}}
+      {{- $itemURL := .URL | relLangURL -}}
+      {{- $isExt := or (hasPrefix .URL "http://") (hasPrefix .URL "https://") -}}
+      {{- $isActive := false -}}
+      {{- if not $isExt -}}
+        {{- if eq $itemURL site.Home.RelPermalink -}}
+          {{- $isActive = $.IsHome -}}
+        {{- else -}}
+          {{- $isActive = or (eq $curRel $itemURL) (hasPrefix $curRel $itemURL) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $rel := "" -}}
+      {{- with .Params.rel -}}{{- $rel = string . -}}{{- end -}}
+      {{- if $isExt -}}
+        {{- if $rel -}}{{- $rel = printf "%s noopener" $rel -}}{{- else -}}{{- $rel = "noopener" -}}{{- end -}}
+      {{- end -}}
+      <li>
+        <a href="{{ if $isExt }}{{ .URL }}{{ else }}{{ $itemURL }}{{ end }}"
+          {{- if $isActive }} class="is-active" aria-current="page"{{ end -}}
+          {{- with $rel }} rel="{{ . }}"{{ end -}}
+          {{- if $isExt }} target="_blank"{{ end -}}>{{ .Name }}</a>
+      </li>
+    {{- end -}}
+    {{- with $rss }}
+    <li><a href="{{ .RelPermalink }}" type="{{ .MediaType.Type }}">RSS</a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+  {{- if $hasSearch }}
+    {{- partial "search.html" . -}}
+  {{- end }}
+</nav>
+{{- end -}}

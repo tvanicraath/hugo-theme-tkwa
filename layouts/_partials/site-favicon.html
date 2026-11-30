@@ -1,0 +1,20 @@
+{{- /*
+  TKWA Favicon Loader
+  Checks assets/ first (fingerprinted), falling back to static/ relURL.
+*/ -}}
+{{- with site.Params.favicon -}}
+  {{- $raw := string . -}}
+  {{- $ext := lower (path.Ext $raw) -}}
+  {{- $mime := "image/png" -}}
+  {{- if eq $ext ".svg" -}}{{- $mime = "image/svg+xml" -}}
+  {{- else if eq $ext ".ico" -}}{{- $mime = "image/x-icon" -}}
+  {{- else if eq $ext ".webp" -}}{{- $mime = "image/webp" -}}
+  {{- end -}}
+  {{- $res := resources.Get (strings.TrimPrefix "/" $raw) -}}
+  {{- if $res -}}
+    {{- $fp := $res | fingerprint "sha384" -}}
+<link rel="icon" href="{{ $fp.RelPermalink }}" type="{{ $mime }}">
+  {{- else -}}
+<link rel="icon" href="{{ $raw | relURL }}" type="{{ $mime }}">
+  {{- end -}}
+{{- end -}}

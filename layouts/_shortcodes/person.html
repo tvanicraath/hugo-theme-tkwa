@@ -1,0 +1,32 @@
+{{- /*
+  TKWA Shortcode: person
+  Looks up contact metadata from data/people.yml (name | url | email | obfus-email | web).
+  Usage: {{< person "id" "name|url|email|obfus-email|web" >}}
+*/ -}}
+{{- $id := .Get 0 | default "" -}}
+{{- $mode := .Get 1 | default "web" -}}
+{{- $person := "" -}}
+{{- with hugo.Data.people -}}
+  {{- $person = index . $id -}}
+{{- end -}}
+
+{{- if $person -}}
+  {{- if eq $mode "email" -}}
+    {{- $person.email -}}
+  {{- else if eq $mode "obfus-email" -}}
+    {{- $parts := split (string $person.email) "@" -}}
+    {{- if ge (len $parts) 2 -}}
+      {{- partial "obfuscated-email.html" (dict "user" (index $parts 0) "domain" (index $parts 1)) -}}
+    {{- end -}}
+  {{- else if eq $mode "name" -}}
+    {{- $person.name -}}
+  {{- else if eq $mode "url" -}}
+    {{- $person.url -}}
+  {{- else -}}
+    <a href="{{ $person.url }}" target="_blank" rel="noopener noreferrer">{{ $person.name }}</a>
+  {{- end -}}
+{{- else -}}
+  {{- warnf "TKWA person shortcode: '%s' not found in data/people.yml (%s)" $id .Page.Path -}}
+  <span>[{{ $id }}]</span>
+{{- end -}}
+{{- /* chomp trailing newline */ -}}

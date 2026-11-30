@@ -1,0 +1,321 @@
+/* ==========================================================================
+   TKWA Module: Spotlight Sidebar, Credits & Back Links
+   Loaded on spotlight pages or pages using credit / back shortcodes.
+   ========================================================================== */
+
+.spotlight-sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--sb-align, center);
+  text-align: var(--sb-text, center);
+  gap: 0.5rem;
+}
+
+.spotlight-cover {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: var(--sb-img-align, auto);
+  padding: 0.5rem;
+  margin-bottom: 0.55rem;
+  background: var(--bg-elevated);
+  border: 4px solid var(--spotlight-image-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--spotlight-image-shadow);
+  max-width: 100%;
+}
+
+.spotlight-cover img {
+  display: block;
+  max-height: 245px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: calc(var(--radius-lg) - 6px);
+}
+
+.spotlight-heading {
+  font-size: var(--step-4);
+  line-height: 1.15;
+  color: var(--text-heading);
+}
+
+.spotlight-subtitle {
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  font-weight: 500;
+  line-height: 1.24;
+  color: var(--text-heading);
+  text-wrap: balance;
+  margin: 0;
+}
+
+.spotlight-meta {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  color: var(--accent-secondary);
+  text-wrap: balance;
+}
+
+.spotlight-rule {
+  width: 100%;
+  margin: 0.65rem 0;
+}
+
+.spotlight-block {
+  width: 100%;
+  padding: 0.45rem 0.25rem 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: var(--sb-text, center);
+}
+
+.spotlight-block-title {
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  font-weight: 500;
+  color: var(--text-heading);
+  margin: 0 0 0.3rem;
+}
+
+.spotlight-status,
+.spotlight-subheader-text {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: var(--accent-secondary);
+  text-wrap: balance;
+  margin: 0;
+}
+
+/* --- Collaborator / Contributor Credit Card (Botanical Specimen / Colophon Style) --- */
+.c-rich-text > p:has(> .credit-card + .credit-card) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.25rem), 1fr));
+  gap: 0.35rem 0.55rem;
+  align-items: stretch;
+}
+
+.c-rich-text > p:has(> .credit-card + .credit-card) + p:has(> .credit-card + .credit-card) {
+  margin-top: 0.6rem;
+}
+
+.credit-card {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.25rem 0.35rem 0.25rem 0.15rem;
+  margin: 0.15rem 0.35rem 0.15rem 0;
+  background: transparent;
+  vertical-align: middle;
+  line-height: 1.2;
+}
+
+/* Close-knit vertical portrait tile inside multi-mentor rosters (4-col on desktop, 2-col on mobile) */
+.c-rich-text > p:has(> .credit-card + .credit-card) > .credit-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  gap: 0.28rem;
+  padding: 0.35rem 0.25rem 0.3rem;
+  margin: 0;
+}
+
+.c-rich-text > p:has(> .credit-card + .credit-card) .credit-card-body {
+  align-items: center;
+  gap: 0.08rem;
+}
+
+.c-rich-text > p:has(> .credit-card + .credit-card) .credit-card-avatar {
+  width: 48px;
+  height: 48px;
+}
+
+.c-rich-text > p:has(> .credit-card + .credit-card) .credit-card-name {
+  font-size: 0.9rem;
+  line-height: 1.18;
+}
+
+.c-rich-text > p:has(> .credit-card + .credit-card) .credit-card-meta {
+  font-size: 0.7rem;
+}
+
+.credit-card-avatar-link {
+  display: inline-block;
+  flex-shrink: 0;
+  line-height: 0;
+  border-radius: 50% 16% 50% 50%;
+}
+
+/* Asymmetric botanical leaf-drop medallion in a paper-mat double frame */
+.credit-card-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50% 16% 50% 50%;
+  padding: 2px;
+  background: var(--bg-page);
+  object-fit: cover;
+  border: 1.5px solid var(--border-subtle);
+  box-shadow: 0 2px 6px rgba(1, 61, 43, 0.08) !important;
+  filter: saturate(0.8) contrast(1.03);
+  transition:
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    filter var(--dur-base) ease;
+}
+
+.credit-card--linked:has(a:hover) .credit-card-avatar,
+.credit-card--linked:has(a:focus-visible) .credit-card-avatar {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--bg-hover), 0 3px 10px rgba(2, 122, 86, 0.16) !important;
+  filter: saturate(1) contrast(1);
+}
+
+.credit-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.16rem;
+  min-width: 0;
+}
+
+.credit-card-name {
+  font-family: var(--font-serif);
+  color: var(--text-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+}
+
+a.credit-card-name {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  padding-bottom: 1px;
+  transition: background-size 260ms var(--ease-out), color var(--dur-fast) ease;
+}
+
+a.credit-card-name::after {
+  content: " ↗";
+  font-family: var(--font-sans);
+  font-size: 0.72em;
+  font-weight: 400;
+  color: var(--accent-icon);
+  opacity: 0.42;
+  transition: opacity var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.credit-card--linked:has(a:hover) a.credit-card-name,
+.credit-card--linked:has(a:focus-visible) a.credit-card-name {
+  color: var(--accent-primary);
+  background-color: transparent;
+  background-size: 100% 1.5px;
+}
+
+.credit-card--linked:has(a:hover) a.credit-card-name::after,
+.credit-card--linked:has(a:focus-visible) a.credit-card-name::after {
+  opacity: 1;
+  color: var(--accent-primary);
+}
+
+.credit-card-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.055em;
+  color: var(--text-muted);
+  cursor: text;
+  user-select: all;
+  -webkit-user-select: all;
+  transition: color var(--dur-fast) ease;
+}
+
+.credit-card-meta:hover {
+  color: var(--accent-secondary);
+}
+
+.credit-align-right {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-md);
+}
+
+.credit-align-center {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-md);
+}
+
+/* --- Compact Inline Leafy Credit Pill --- */
+.credit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.55rem 0.1rem 0.22rem;
+  margin: 0 0.12rem;
+  border-radius: 14px 4px 14px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  vertical-align: middle;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  line-height: 1.3;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.credit-pill:hover {
+  border-color: var(--accent-icon);
+  background-color: var(--bg-hover);
+}
+
+.credit-pill-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50% 22% 50% 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  filter: saturate(0.84);
+  box-shadow: none !important;
+  transition: filter var(--dur-fast) ease;
+}
+
+.credit-pill:hover .credit-pill-avatar {
+  filter: saturate(1);
+}
+
+.credit-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.credit-pill-link:hover {
+  color: var(--accent-primary);
+}
+
+.credit-pill-meta {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-left: 0.1rem;
+}
+
+/* --- Contextual Back Return Link --- */
+.back-link {
+  margin-top: var(--space-lg);
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  font-weight: 500;
+}
+
+.back-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}

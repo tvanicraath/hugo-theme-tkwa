@@ -1,0 +1,71 @@
+/* ==========================================================================
+   TKWA Module: Reading & Spacing Rhythm Modes
+   Loaded strictly when readingMode != "default" or spacing != "default".
+   ========================================================================== */
+
+main[data-reading="book"] {
+  --measure: 62ch;
+  max-width: 62ch;
+}
+
+main[data-reading="book"] .c-rich-text {
+  font-family: var(--font-serif);
+  line-height: 1.78;
+}
+
+main[data-reading="book"] .c-rich-text p {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+main[data-reading="book"] .c-rich-text blockquote {
+  font-style: italic;
+}
+
+main[data-reading="book"] .c-rich-text table,
+main[data-reading="book"] .c-rich-text .credit-card,
+main[data-reading="book"] .c-rich-text .credit-pill {
+  font-family: var(--font-sans);
+}
+
+main[data-reading="book"] .c-rich-text code,
+main[data-reading="book"] .c-rich-text pre {
+  font-family: var(--font-mono);
+}
+
+/* --- Spacing Density Presets --- */
+main[data-spacing="compact"] {
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 0.9rem;
+  --space-lg: 1.35rem;
+  --space-xl: 1.85rem;
+  --leading-body: 1.56;
+}
+
+main[data-spacing="compact"] .c-rich-text th,
+main[data-spacing="compact"] .c-rich-text td {
+  padding: 0.38rem 0.65rem;
+}
+
+main[data-spacing="compact"] .c-rich-text li {
+  margin-bottom: 0.2rem;
+}
+
+main[data-spacing="relaxed"] {
+  --space-xs: 0.45rem;
+  --space-sm: 0.95rem;
+  --space-md: 1.55rem;
+  --space-lg: 2.2rem;
+  --space-xl: 3.1rem;
+  --leading-body: 1.82;
+}
+
+main[data-spacing="relaxed"] .c-rich-text th,
+main[data-spacing="relaxed"] .c-rich-text td {
+  padding: 0.7rem 1rem;
+}
+
+main[data-spacing="relaxed"] .c-rich-text li {
+  margin-bottom: 0.5rem;
+}

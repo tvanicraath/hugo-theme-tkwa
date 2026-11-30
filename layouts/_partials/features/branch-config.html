@@ -1,0 +1,159 @@
+{{- /*
+  TKWA Feature Normalizer: Parametric Botanical Branch ([branch])
+  Clamps parameters and computes responsive size, corner list, and start scale.
+*/ -}}
+{{- $v := .values -}}
+{{- $seen := .seen -}}
+
+{{- $show := true -}}
+{{- if index $seen "show" -}}
+  {{- $show = not (not (index $v "show")) -}}
+{{- end -}}
+
+{{- /* Normalize corner positions */ -}}
+{{- $rawPos := "both" -}}
+{{- if index $seen "position" -}}
+  {{- $rawPos = index $v "position" -}}
+{{- end -}}
+
+{{- $tokens := slice -}}
+{{- if reflect.IsSlice $rawPos -}}
+  {{- range $rawPos -}}
+    {{- $tokens = $tokens | append (lower (strings.TrimSpace (string .))) -}}
+  {{- end -}}
+{{- else -}}
+  {{- range (split (string $rawPos) ",") -}}
+    {{- $t := lower (strings.TrimSpace .) -}}
+    {{- if $t -}}{{- $tokens = $tokens | append $t -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $corners := slice -}}
+{{- $cornerSet := newScratch -}}
+{{- range $tok := $tokens -}}
+  {{- $expanded := slice -}}
+  {{- if eq $tok "both" -}}
+    {{- $expanded = slice "top-left" "bottom-right" -}}
+  {{- else if eq $tok "all" -}}
+    {{- $expanded = slice "top-left" "top-right" "bottom-left" "bottom-right" -}}
+  {{- else if eq $tok "top" -}}
+    {{- $expanded = slice "top-left" "top-right" -}}
+  {{- else if eq $tok "bottom" -}}
+    {{- $expanded = slice "bottom-left" "bottom-right" -}}
+  {{- else if eq $tok "left" -}}
+    {{- $expanded = slice "top-left" "bottom-left" -}}
+  {{- else if eq $tok "right" -}}
+    {{- $expanded = slice "top-right" "bottom-right" -}}
+  {{- else if or (eq $tok "tl") (eq $tok "top-left") (eq $tok "topleft") -}}
+    {{- $expanded = slice "top-left" -}}
+  {{- else if or (eq $tok "tr") (eq $tok "top-right") (eq $tok "topright") -}}
+    {{- $expanded = slice "top-right" -}}
+  {{- else if or (eq $tok "bl") (eq $tok "bottom-left") (eq $tok "bottomleft") -}}
+    {{- $expanded = slice "bottom-left" -}}
+  {{- else if or (eq $tok "br") (eq $tok "bottom-right") (eq $tok "bottomright") -}}
+    {{- $expanded = slice "bottom-right" -}}
+  {{- end -}}
+  {{- range $c := $expanded -}}
+    {{- if not ($cornerSet.Get $c) -}}
+      {{- $cornerSet.Set $c true -}}
+      {{- $corners = $corners | append $c -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if eq (len $corners) 0 -}}
+  {{- $show = false -}}
+{{- end -}}
+
+{{- /* Clamp leaves (3..11, default 7) */ -}}
+{{- $leaves := 7 -}}
+{{- if index $seen "leaves" -}}
+  {{- $leaves = int (index $v "leaves") -}}
+{{- end -}}
+{{- if lt $leaves 3 -}}{{- $leaves = 3 -}}{{- end -}}
+{{- if gt $leaves 11 -}}{{- $leaves = 11 -}}{{- end -}}
+
+{{- /* Clamp growth (0..40%, default 11) */ -}}
+{{- $growth := 11.0 -}}
+{{- if index $seen "growth" -}}
+  {{- $growth = float (index $v "growth") -}}
+{{- end -}}
+{{- if lt $growth 0.0 -}}{{- $growth = 0.0 -}}{{- end -}}
+{{- if gt $growth 40.0 -}}{{- $growth = 40.0 -}}{{- end -}}
+
+{{- /* Clamp buds (0..4, default 2 when growth > 0 else 0, leaves + buds <= 13) */ -}}
+{{- $buds := 0 -}}
+{{- if gt $growth 0.0 -}}
+  {{- if index $seen "buds" -}}
+    {{- $buds = int (index $v "buds") -}}
+  {{- else -}}
+    {{- $buds = 2 -}}
+  {{- end -}}
+  {{- if lt $buds 0 -}}{{- $buds = 0 -}}{{- end -}}
+  {{- if gt $buds 4 -}}{{- $buds = 4 -}}{{- end -}}
+  {{- $maxBuds := sub 13 $leaves -}}
+  {{- if gt $buds $maxBuds -}}{{- $buds = $maxBuds -}}{{- end -}}
+{{- end -}}
+
+{{- /* Size: numeric vw% (8..45) -> responsive clamp(), or explicit CSS length */ -}}
+{{- $sizeCSS := "clamp(128px, 22vw, 312px)" -}}
+{{- if index $seen "size" -}}
+  {{- $rawSize := index $v "size" -}}
+  {{- $sizeStr := strings.TrimSpace (string $rawSize) -}}
+  {{- if findRE `^[0-9]+(\.[0-9]+)?$` $sizeStr -}}
+    {{- $n := float $sizeStr -}}
+    {{- if lt $n 8.0 -}}{{- $n = 8.0 -}}{{- end -}}
+    {{- if gt $n 45.0 -}}{{- $n = 45.0 -}}{{- end -}}
+    {{- $minPx := math.Max 88.0 (math.Round (mul $n 5.8)) -}}
+    {{- $maxPx := math.Round (mul $n 14.2) -}}
+    {{- $sizeCSS = printf "clamp(%.0fpx, %gvw, %.0fpx)" $minPx $n $maxPx -}}
+  {{- else if $sizeStr -}}
+    {{- $sizeCSS = $sizeStr -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $growAll := false -}}
+{{- if index $seen "growall" -}}
+  {{- $growAll = not (not (index $v "growall")) -}}
+{{- end -}}
+
+{{- $startScale := printf "%.4f" (div 1.0 (add 1.0 (div $growth 100.0))) -}}
+
+{{- /* Determine which rendered corners animate on scroll */ -}}
+{{- $growing := newScratch -}}
+{{- $hasGrowing := false -}}
+{{- if and $show (gt $growth 0.0) -}}
+  {{- if $growAll -}}
+    {{- range $corners -}}
+      {{- $growing.Set . true -}}
+      {{- $hasGrowing = true -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $hasBottom := false -}}
+    {{- range $corners -}}
+      {{- if hasPrefix . "bottom-" -}}
+        {{- $growing.Set . true -}}
+        {{- $hasBottom = true -}}
+        {{- $hasGrowing = true -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if and (not $hasBottom) (gt (len $corners) 0) -}}
+      {{- $last := index $corners (sub (len $corners) 1) -}}
+      {{- $growing.Set $last true -}}
+      {{- $hasGrowing = true -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return (dict
+  "show" $show
+  "corners" $corners
+  "leaves" $leaves
+  "buds" $buds
+  "growth" $growth
+  "size" $sizeCSS
+  "growAll" $growAll
+  "startScale" $startScale
+  "growing" $growing.Values
+  "hasGrowing" $hasGrowing
+) -}}

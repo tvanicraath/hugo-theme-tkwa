@@ -1,0 +1,28 @@
+{{- /*
+  TKWA Shared Image Resource Resolver
+  Resolves a relative or asset image path in order:
+    1. Page bundle (.Resources)
+    2. Parent section bundle (.Parent.Resources)
+    3. Grandparent bundle (.Parent.Parent.Resources)
+    4. Global assets/ (resources.Get)
+  Input:  dict "page" $page "src" $rawPath
+  Output: Hugo Resource or nil
+*/ -}}
+{{- $page := .page -}}
+{{- $raw := strings.TrimSpace (string (.src | default "")) -}}
+{{- if not $raw -}}{{- return "" -}}{{- end -}}
+{{- $clean := strings.TrimPrefix "./" $raw -}}
+{{- $img := "" -}}
+{{- if $page -}}
+  {{- $img = $page.Resources.GetMatch $clean -}}
+  {{- if and (not $img) $page.Parent -}}
+    {{- $img = $page.Parent.Resources.GetMatch $clean -}}
+  {{- end -}}
+  {{- if and (not $img) $page.Parent $page.Parent.Parent -}}
+    {{- $img = $page.Parent.Parent.Resources.GetMatch $clean -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $img -}}
+  {{- $img = resources.Get (strings.TrimPrefix "/" $raw) -}}
+{{- end -}}
+{{- return $img -}}

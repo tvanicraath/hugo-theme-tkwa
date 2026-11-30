@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{- $cfg := partial "resolve-config.html" . -}}
+{{- $isSpotlight := eq $cfg.sidebar "spotlight" -}}
+<article>
+  {{- if and (not $isSpotlight) (not .Params.hideTitle) .Title }}
+  <header class="page-header">
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- if or (not .Date.IsZero) .Params.subtitle }}
+    <div class="page-meta">
+      {{- if not .Date.IsZero }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (site.Params.postDateFormat | default "2006-Jan-02") }}</time>
+      {{- end }}
+      {{- with .Params.subtitle }}<span>{{ . | markdownify }}</span>{{ end }}
+    </div>
+    {{- end }}
+  </header>
+  {{- end }}
+
+  {{- partial "toc.html" . -}}
+
+  <div class="c-rich-text">
+    {{- .Content -}}
+  </div>
+
+  {{- with .GetTerms "tags" }}
+  <ul class="page-tags" aria-label="Tags">
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</article>
+{{ end }}

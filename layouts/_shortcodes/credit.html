@@ -1,0 +1,97 @@
+{{- /*
+  TKWA Shortcode: credit
+  Collaborator/contributor card or compact inline pill (`pill=true`).
+  Avatar + name link to `link` while `meta` stays outside <a> so roles/IDs copy cleanly.
+  Usage: {{< credit name="..." meta="..." link="..." image="..." github="..." pill=true >}}
+*/ -}}
+{{- $name := .Get "name" | default "" -}}
+{{- $meta := .Get "meta" | default (.Get "role" | default "") -}}
+{{- $imageArg := .Get "image" | default "" -}}
+{{- $github := .Get "github" | default "" -}}
+{{- $align := lower (string (.Get "align" | default "")) -}}
+{{- $pill := or (eq (lower (string (.Get "pill" | default "false"))) "true") (eq (lower (string (.Get "lite" | default "false"))) "true") -}}
+{{- $linkRaw := strings.TrimSpace (string (.Get "link")) -}}
+{{- $link := "" -}}
+{{- if or (eq (lower $linkRaw) "none") (eq (lower $linkRaw) "false") -}}
+  {{- $link = "" -}}
+{{- else if $linkRaw -}}
+  {{- $link = $linkRaw -}}
+{{- else if $github -}}
+  {{- $link = printf "https://github.com/%s" $github -}}
+{{- end -}}
+
+{{- $img := "" -}}
+{{- $fallbackURL := "" -}}
+{{- if $imageArg -}}
+  {{- if or (hasPrefix $imageArg "http://") (hasPrefix $imageArg "https://") -}}
+    {{- with try (resources.GetRemote $imageArg) -}}
+      {{- if not .Err -}}{{- $img = .Value -}}{{- end -}}
+    {{- end -}}
+    {{- if not $img -}}{{- $fallbackURL = $imageArg -}}{{- end -}}
+  {{- else -}}
+    {{- $img = partial "resolve-image.html" (dict "page" .Page "src" $imageArg) -}}
+    {{- if not $img -}}
+      {{- $fallbackURL = $imageArg | relURL -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if $github -}}
+  {{- $ghURL := printf "https://github.com/%s.png" $github -}}
+  {{- with try (resources.GetRemote $ghURL) -}}
+    {{- if not .Err -}}{{- $img = .Value -}}{{- end -}}
+  {{- end -}}
+  {{- if not $img -}}
+    {{- $fallbackURL = printf "https://github.com/%s.png?size=100" $github -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $avatarSrc := "" -}}
+{{- if $img -}}
+  {{- $sub := $img.MediaType.SubType -}}
+  {{- if or (eq $sub "svg") (eq $sub "gif") -}}
+    {{- $avatarSrc = $img.RelPermalink -}}
+  {{- else -}}
+    {{- $thumb := $img.Fill "100x100 webp q82" -}}
+    {{- $avatarSrc = $thumb.RelPermalink -}}
+  {{- end -}}
+{{- else if $fallbackURL -}}
+  {{- $avatarSrc = $fallbackURL -}}
+{{- end -}}
+
+{{- $isExt := or (hasPrefix $link "http://") (hasPrefix $link "https://") -}}
+
+{{- if $pill -}}
+<span class="credit-pill">
+  {{- if $link -}}
+    <a class="credit-pill-link" href="{{ $link }}"{{ if $isExt }} target="_blank" rel="noopener noreferrer"{{ end }}>
+      {{- if $avatarSrc }}<img class="credit-pill-avatar" src="{{ $avatarSrc }}" width="20" height="20" alt="" loading="lazy" decoding="async">{{ end -}}
+      <span>{{ $name }}</span>
+    </a>
+  {{- else -}}
+    <span class="credit-pill-link">
+      {{- if $avatarSrc }}<img class="credit-pill-avatar" src="{{ $avatarSrc }}" width="20" height="20" alt="" loading="lazy" decoding="async">{{ end -}}
+      <span>{{ $name }}</span>
+    </span>
+  {{- end -}}
+  {{- with $meta }}<span class="credit-pill-meta">{{ . }}</span>{{ end -}}
+</span>
+{{- else -}}
+{{- if or (eq $align "right") (eq $align "center") }}<div class="credit-align-{{ $align }}">{{ end -}}
+<span class="credit-card{{ if $link }} credit-card--linked{{ end }}">
+  {{- if $avatarSrc -}}
+    {{- if $link -}}
+      <a class="credit-card-avatar-link icon" href="{{ $link }}" tabindex="-1" aria-hidden="true"{{ if $isExt }} target="_blank" rel="noopener noreferrer"{{ end }}><img class="credit-card-avatar" src="{{ $avatarSrc }}" width="44" height="44" alt="" loading="lazy" decoding="async"></a>
+    {{- else -}}
+      <img class="credit-card-avatar" src="{{ $avatarSrc }}" width="44" height="44" alt="" loading="lazy" decoding="async">
+    {{- end -}}
+  {{- end -}}
+  <span class="credit-card-body">
+    {{- if $link -}}
+      <a class="credit-card-name" href="{{ $link }}"{{ if $isExt }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $name }}</a>
+    {{- else -}}
+      <span class="credit-card-name">{{ $name }}</span>
+    {{- end -}}
+    {{- with $meta }}<span class="credit-card-meta" title="Click to select">{{ . }}</span>{{ end -}}
+  </span>
+</span>
+{{- if or (eq $align "right") (eq $align "center") }}</div>{{ end -}}
+{{- end -}}

@@ -1,0 +1,45 @@
+# TKWA Theme Defaults
+# Note: Hugo does not inherit top-level [minify] or [markup] blocks from a theme.
+# Copy the [minify] and [markup] sections below into your site's hugo.toml.
+
+[module]
+  [module.hugoVersion]
+    extended = true
+    min = "0.146.0"
+
+[minify]
+  minifyOutput = true
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)'], ['$', '$']]
+
+[params]
+  themeName = "TKWA"
+  profileImageSize = 184
+  inlineCSS = true
+  showAttribution = true
+  spacing = "default"
+  readingMode = "default"
+  statusTitle = "Status"
+  notFoundHeading = "404 — Page Not Found"
+  notFoundText = "The requested page could not be found."
+  search = false
+  postDateFormat = "2006-Jan-02"
+
+  [params.branch]
+    show = true
+    position = "both"
+    leaves = 7
+    size = 22
+    growth = 11
+    growAll = false

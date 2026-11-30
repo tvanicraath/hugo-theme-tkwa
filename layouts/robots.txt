@@ -1,0 +1,7 @@
+User-agent: *
+{{- if or (eq hugo.Environment "production") (eq (getenv "HUGO_ENV") "production") (eq site.Params.env "production") }}
+Disallow:
+Sitemap: {{ "sitemap.xml" | absURL }}
+{{- else }}
+Disallow: /
+{{- end }}

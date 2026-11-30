@@ -1,0 +1,61 @@
+{{- /*
+  TKWA Per-Page CSS Tree-Shaker
+  Inspects resolved page config and content to compute the exact canonical slice
+  of active optional CSS modules, then invokes partialCached head-styles-render.html.
+*/ -}}
+{{- $cfg := partial "resolve-config.html" . -}}
+{{- $mods := slice -}}
+
+{{- if $cfg.branch.show -}}
+  {{- $mods = $mods | append "botanical" -}}
+{{- end -}}
+
+{{- if $cfg.paper.show -}}
+  {{- $mods = $mods | append "paper" -}}
+{{- end -}}
+
+{{- if and $cfg.search (ne $cfg.sidebar "spotlight") -}}
+  {{- $mods = $mods | append "search" -}}
+{{- end -}}
+
+{{- $hasCode := or .Params.code (.HasShortcode "highlight") (in .Content "class=\"chroma\"") (gt (len (findRE "(?m)^\\s*(```|~~~)" .RawContent 1)) 0) -}}
+{{- if $hasCode -}}
+  {{- $mods = $mods | append "chroma" -}}
+{{- end -}}
+
+{{- if or (eq $cfg.sidebar "spotlight") (.HasShortcode "credit") (.HasShortcode "back") -}}
+  {{- $mods = $mods | append "spotlight" -}}
+{{- end -}}
+
+{{- if or (.HasShortcode "collapsible") (.HasShortcode "entry") (.HasShortcode "spoiler") (gt (len (findRE "(?i)<details[\\s>]" .Content 1)) 0) -}}
+  {{- $mods = $mods | append "collapsibles" -}}
+{{- end -}}
+
+{{- if .HasShortcode "pdf" -}}
+  {{- $mods = $mods | append "pdf-reader" -}}
+{{- end -}}
+
+{{- if .HasShortcode "gallery" -}}
+  {{- $mods = $mods | append "gallery" -}}
+{{- end -}}
+
+{{- if or (and (not .IsPage) (not .IsHome) (ne .Kind "404") (ne .Layout "single") (or (ne $cfg.sidebar "spotlight") .Params.showList)) (and .IsHome (not .Content)) -}}
+  {{- $mods = $mods | append "archive" -}}
+{{- end -}}
+
+{{- if or (ne $cfg.spacing "default") (ne $cfg.reading "default") -}}
+  {{- $mods = $mods | append "reading-modes" -}}
+{{- end -}}
+
+{{- $inline := true -}}
+{{- if isset site.Params "inlinecss" -}}
+  {{- $inline = not (not site.Params.inlinecss) -}}
+{{- end -}}
+
+{{- $cssKey := "core" -}}
+{{- if gt (len $mods) 0 -}}
+  {{- $cssKey = delimit $mods "-" -}}
+{{- end -}}
+{{- $cacheKey := cond $inline $cssKey (printf "%s-link" $cssKey) -}}
+
+{{- partialCached "head-styles-render.html" (dict "mods" $mods "inline" $inline "key" $cssKey) $cacheKey -}}

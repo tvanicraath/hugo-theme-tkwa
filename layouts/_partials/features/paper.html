@@ -1,0 +1,7 @@
+{{- /*
+  TKWA Feature Renderer: Cotton Rag Paper Grain Overlay
+  Emits 0 bytes when paper.show == false.
+*/ -}}
+{{- $p := .paper -}}
+{{- if not $p.show -}}{{- return -}}{{- end -}}
+<div class="paper-grain paper-grain--{{ $p.grain }}"{{ with $p.opacity }} style="{{ printf "--paper-opacity-override:%s;" . | safeCSS }}"{{ end }} aria-hidden="true"></div>

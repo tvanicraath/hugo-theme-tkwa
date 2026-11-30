@@ -1,0 +1,154 @@
+/* ==========================================================================
+   TKWA Module: Parametric Botanical Corner Branches
+   Loaded strictly when branch.show == true.
+   Supports 4 corners, native scroll-driven animations, and --tkwa-scroll-p fallback.
+   ========================================================================== */
+
+.botanical-corner {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  width: var(--botanical-size, clamp(130px, 22vw, 310px));
+  max-width: 45vw;
+  opacity: var(--botanical-opacity, 0.06);
+  filter: var(--botanical-filter, none);
+  line-height: 0;
+}
+
+.botanical-corner--top-left {
+  top: 0;
+  left: 0;
+}
+
+.botanical-corner--top-right {
+  top: 0;
+  right: 0;
+}
+
+.botanical-corner--bottom-left {
+  bottom: 0;
+  left: 0;
+}
+
+.botanical-corner--bottom-right {
+  bottom: 0;
+  right: 0;
+}
+
+.botanical-orient {
+  width: 100%;
+  height: auto;
+  transform-origin: center center;
+}
+
+.botanical-corner--top-right .botanical-orient {
+  transform: scaleX(-1);
+}
+
+.botanical-corner--bottom-left .botanical-orient {
+  transform: scaleY(-1);
+}
+
+.botanical-corner--bottom-right .botanical-orient {
+  transform: rotate(180deg);
+}
+
+.botanical-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* --- Growing Corners: JS Fallback via --tkwa-scroll-p (0..1) --- */
+.botanical-corner.is-growing .botanical-svg {
+  transform-origin: 0 0;
+  transform: scale(calc(var(--branch-start-scale, 0.9) + (1 - var(--branch-start-scale, 0.9)) * var(--tkwa-scroll-p, 0)));
+  will-change: transform;
+}
+
+.botanical-corner.is-growing .botanical-stem-tip {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--tkwa-scroll-p, 0));
+}
+
+.botanical-corner.is-growing .botanical-bud {
+  --bud-p: clamp(0, (var(--tkwa-scroll-p, 0) - var(--bud-start, 0.12)) / var(--bud-span, 0.34), 1);
+  opacity: var(--bud-p);
+  transform: scale(calc(0.2 + 0.8 * var(--bud-p)));
+}
+
+.botanical-corner.is-growing .botanical-bud--1 { --bud-start: 0.12; --bud-span: 0.34; }
+.botanical-corner.is-growing .botanical-bud--2 { --bud-start: 0.32; --bud-span: 0.34; }
+.botanical-corner.is-growing .botanical-bud--3 { --bud-start: 0.52; --bud-span: 0.32; }
+.botanical-corner.is-growing .botanical-bud--4 { --bud-start: 0.68; --bud-span: 0.30; }
+
+/* --- Native CSS Scroll-Driven Animations (Zero JS Cost) --- */
+@supports (animation-timeline: scroll()) {
+  @keyframes tkwa-branch-grow {
+    from { transform: scale(var(--branch-start-scale, 0.9)); }
+    to   { transform: scale(1); }
+  }
+
+  @keyframes tkwa-stem-grow {
+    from { stroke-dashoffset: 1; }
+    to   { stroke-dashoffset: 0; }
+  }
+
+  @keyframes tkwa-bud-1 {
+    0%, 12%  { opacity: 0; transform: scale(0.2); }
+    46%, 100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes tkwa-bud-2 {
+    0%, 32%  { opacity: 0; transform: scale(0.2); }
+    66%, 100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes tkwa-bud-3 {
+    0%, 52%  { opacity: 0; transform: scale(0.2); }
+    84%, 100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes tkwa-bud-4 {
+    0%, 68%  { opacity: 0; transform: scale(0.2); }
+    98%, 100% { opacity: 1; transform: scale(1); }
+  }
+
+  .botanical-corner.is-growing .botanical-svg { animation: tkwa-branch-grow linear both; }
+  .botanical-corner.is-growing .botanical-stem-tip { animation: tkwa-stem-grow linear both; }
+  .botanical-corner.is-growing .botanical-bud--1 { animation: tkwa-bud-1 linear both; }
+  .botanical-corner.is-growing .botanical-bud--2 { animation: tkwa-bud-2 linear both; }
+  .botanical-corner.is-growing .botanical-bud--3 { animation: tkwa-bud-3 linear both; }
+  .botanical-corner.is-growing .botanical-bud--4 { animation: tkwa-bud-4 linear both; }
+
+  .botanical-corner.is-growing :is(.botanical-svg, .botanical-stem-tip, .botanical-bud) {
+    animation-timeline: scroll(root block);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botanical-corner.is-growing .botanical-svg {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .botanical-corner.is-growing .botanical-stem-tip {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .botanical-corner.is-growing .botanical-bud {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  .botanical-corner {
+    display: none !important;
+  }
+}

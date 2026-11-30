@@ -1,0 +1,22 @@
+{{- /*
+  TKWA Resolved Plain-Text Page Title
+  Uses .Title when set; otherwise composes cleanly from spotlight front matter
+  (heading + subheader, or heading + subtitle, or heading) with LaTeX/HTML stripped.
+*/ -}}
+{{- $t := .Title -}}
+{{- if not $t -}}
+  {{- $h := .Params.heading | default "" -}}
+  {{- $sub := .Params.subtitle | default "" -}}
+  {{- $sh := .Params.subheader | default "" -}}
+  {{- if and $h $sh -}}
+    {{- $t = printf "%s — %s" $h $sh -}}
+  {{- else if and $h $sub -}}
+    {{- $t = printf "%s: %s" $h $sub -}}
+  {{- else if $sh -}}
+    {{- $t = $sh -}}
+  {{- else if $h -}}
+    {{- $t = $h -}}
+  {{- end -}}
+{{- end -}}
+{{- $t = $t | replaceRE `\$` "" | replaceRE `\\operatorname\{([^}]+)\}` "$1" | replaceRE `\\(log|ln|sin|cos|exp|min|max)` "$1" | markdownify | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- return $t -}}

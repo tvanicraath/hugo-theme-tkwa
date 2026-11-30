@@ -1,0 +1,35 @@
+{{- /*
+  TKWA Generic Hierarchical Feature Resolver
+  Merges a feature map or boolean shorthand across an ordered slice of param maps
+  (most specific first). Tracks seen keys separately so explicit false/0 values
+  are never overwritten by lower-precedence defaults.
+
+  Input:  dict "sources" (slice of maps) "key" (lowercase string)
+  Output: dict "values" (map) "seen" (map of bool)
+*/ -}}
+{{- $sources := .sources -}}
+{{- $key := lower .key -}}
+{{- $merged := newScratch -}}
+{{- $seen := newScratch -}}
+
+{{- range $src := $sources -}}
+  {{- if and (reflect.IsMap $src) (isset $src $key) -}}
+    {{- $val := index $src $key -}}
+    {{- if reflect.IsMap $val -}}
+      {{- range $k, $v := $val -}}
+        {{- $nk := lower (replace (string $k) "_" "") -}}
+        {{- if not ($seen.Get $nk) -}}
+          {{- $merged.Set $nk $v -}}
+          {{- $seen.Set $nk true -}}
+        {{- end -}}
+      {{- end -}}
+    {{- else if eq (printf "%T" $val) "bool" -}}
+      {{- if not ($seen.Get "show") -}}
+        {{- $merged.Set "show" $val -}}
+        {{- $seen.Set "show" true -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return (dict "values" $merged.Values "seen" $seen.Values) -}}

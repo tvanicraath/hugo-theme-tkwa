@@ -1,0 +1,25 @@
+{{- /*
+  TKWA Shortcode: collapsible
+  Named expandable native <details> section with compile-time duration estimation.
+  Usage: {{< collapsible id="..." title="..." label="Expand" >}}...{{< /collapsible >}}
+*/ -}}
+{{- $id := .Get "id" | default (printf "collapsible-%d" .Ordinal) -}}
+{{- $title := .Get "title" | default "" -}}
+{{- $label := .Get "label" | default "Expand" -}}
+{{- $open := eq (lower (string (.Get "open" | default "false"))) "true" -}}
+{{- $innerHTML := .Page.RenderString (dict "display" "block") (strings.TrimSpace .Inner) -}}
+{{- $timing := partial "collapsible-timing.html" $innerHTML -}}
+
+<div id="{{ $id }}" class="wrap-collapsible">
+  {{- with $title }}
+  <h3 class="collapsible-title">{{ . | $.Page.RenderString }}</h3>
+  {{- end }}
+  <details class="collapsible-details" style="{{ $timing | safeCSS }}"{{ if $open }} open{{ end }}>
+    <summary class="collapsible-summary">[{{ $label }}]</summary>
+    <div class="collapsible-content">
+      <div class="collapsible-inner">
+        {{- $innerHTML -}}
+      </div>
+    </div>
+  </details>
+</div>

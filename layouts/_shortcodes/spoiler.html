@@ -1,0 +1,22 @@
+{{- /*
+  TKWA Shortcode: spoiler
+  Card-styled native <details> disclosure.
+  Usage: {{< spoiler "Heading" >}}...{{< /spoiler >}}
+*/ -}}
+{{- $heading := "" -}}
+{{- if .IsNamedParams -}}
+  {{- $heading = .Get "title" | default "Reveal" -}}
+{{- else -}}
+  {{- $heading = .Get 0 | default "Reveal" -}}
+{{- end -}}
+{{- $innerHTML := .Page.RenderString (dict "display" "block") (strings.TrimSpace .Inner) -}}
+{{- $timing := partial "collapsible-timing.html" $innerHTML -}}
+
+<details class="spoiler" style="{{ $timing | safeCSS }}">
+  <summary class="spoiler-summary">{{ $heading | .Page.RenderString }}</summary>
+  <div class="spoiler-content">
+    <div class="spoiler-inner">
+      {{- $innerHTML -}}
+    </div>
+  </div>
+</details>

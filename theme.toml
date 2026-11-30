@@ -1,0 +1,19 @@
+name = "TKWA"
+license = "MIT"
+licenselink = "https://github.com/tvanicraath/hugo-theme-tkwa/blob/main/LICENSE"
+description = "A zero-dependency, tree-shaken Hugo theme with botanical light/dark themes, parametric corner branches, cotton rag paper grain, dual-mode sidebars, and build-time MathML."
+homepage = "https://github.com/tvanicraath/hugo-theme-tkwa"
+demosite = "https://nimav.at/"
+tags = ["minimal", "minimalist", "portfolio", "academic", "blog", "responsive", "dark-mode", "light", "clean", "personal", "no-js", "fast", "accessible"]
+features = ["zero-dependency", "tree-shaken-css", "dark-mode", "mathml", "spotlight-sidebar", "botanical-branch", "paper-grain", "search", "shortcodes", "seo", "json-ld"]
+min_version = "0.146.0"
+
+[author]
+  name = "Rachit Nimavat"
+  homepage = "https://nimav.at/"
+
+[original]
+  name = "Tokiwa"
+  author = "He Yeshuang"
+  homepage = "https://heysh.xyz"
+  repo = "https://github.com/heyeshuang/hugo-theme-tokiwa"

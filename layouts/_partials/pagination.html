@@ -1,0 +1,37 @@
+{{- /* TKWA Accessible Numeric Pagination */ -}}
+{{- $pag := $.Paginator -}}
+{{- if gt $pag.TotalPages 1 -}}
+<nav aria-label="Pagination">
+  <ul class="pagination">
+    <li class="page-item{{ if not $pag.HasPrev }} disabled{{ end }}">
+      {{- if $pag.HasPrev }}
+      <a class="page-link" href="{{ $pag.Prev.URL }}" rel="prev" aria-label="Previous page">← Prev</a>
+      {{- else }}
+      <span class="page-link" aria-disabled="true">← Prev</span>
+      {{- end }}
+    </li>
+
+    {{- $ellipsed := false -}}
+    {{- range $pag.Pagers -}}
+      {{- $show := or (le .PageNumber 2) (ge .PageNumber (sub .TotalPages 1)) (and (ge .PageNumber (sub $pag.PageNumber 1)) (le .PageNumber (add $pag.PageNumber 1))) -}}
+      {{- if $show -}}
+        {{- $ellipsed = false }}
+    <li class="page-item{{ if eq . $pag }} active{{ end }}">
+      <a class="page-link" href="{{ .URL }}"{{ if eq . $pag }} aria-current="page"{{ end }}>{{ .PageNumber }}</a>
+    </li>
+      {{- else if not $ellipsed -}}
+        {{- $ellipsed = true }}
+    <li class="page-item disabled"><span class="page-link" aria-hidden="true">&hellip;</span></li>
+      {{- end -}}
+    {{- end -}}
+
+    <li class="page-item{{ if not $pag.HasNext }} disabled{{ end }}">
+      {{- if $pag.HasNext }}
+      <a class="page-link" href="{{ $pag.Next.URL }}" rel="next" aria-label="Next page">Next →</a>
+      {{- else }}
+      <span class="page-link" aria-disabled="true">Next →</span>
+      {{- end }}
+    </li>
+  </ul>
+</nav>
+{{- end -}}

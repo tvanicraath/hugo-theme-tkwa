@@ -1,0 +1,41 @@
+{{- /*
+  TKWA Shortcode: entry
+  Universal number-free card for publications, works, repertoire, exhibitions, or programmes.
+  Usage: {{< entry id="my-work" title="..." meta="..." links="..." label="details" >}}...{{< /entry >}}
+*/ -}}
+{{- $title := .Get "title" | default "" -}}
+{{- $id := .Get "id" | default (cond (ne $title "") ($title | urlize) (printf "entry-%d" .Ordinal)) -}}
+{{- $meta := .Get "meta" | default "" -}}
+{{- $links := .Get "links" | default "" -}}
+{{- $label := .Get "label" | default "details" -}}
+{{- $innerRaw := strings.TrimSpace .Inner -}}
+{{- $innerHTML := "" -}}
+{{- $timing := "" -}}
+{{- if $innerRaw -}}
+  {{- $innerHTML = .Page.RenderString (dict "display" "block") $innerRaw -}}
+  {{- $timing = partial "collapsible-timing.html" $innerHTML -}}
+{{- end -}}
+
+<section id="{{ $id }}" class="entry-card">
+  {{- with $title }}
+  <h3 class="entry-title">{{ . | $.Page.RenderString }}</h3>
+  {{- end }}
+  {{- with $meta }}
+  <p class="entry-meta">{{ . | $.Page.RenderString }}</p>
+  {{- end }}
+  {{- if or $links $innerRaw }}
+  <div class="entry-actions">
+    {{- with $links }}<span class="entry-links">{{ . | $.Page.RenderString }}</span>{{ end -}}
+    {{- if $innerRaw }}
+    <details class="collapsible-details entry-details" style="{{ $timing | safeCSS }}">
+      <summary class="collapsible-summary">[{{ $label }}]</summary>
+      <div class="collapsible-content">
+        <div class="collapsible-inner">
+          {{- $innerHTML -}}
+        </div>
+      </div>
+    </details>
+    {{- end }}
+  </div>
+  {{- end }}
+</section>

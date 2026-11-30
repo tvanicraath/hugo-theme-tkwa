@@ -1,0 +1,108 @@
+{{- /*
+  TKWA Parametric Botanical Corner Branch SVG (De Casteljau Quadratic Bezier)
+  Stem curve: P0=(8,8), P1=(96,102), P2=(231,277)
+  Exact stem subdivision terminates cleanly at leaf count `leaves`, with optional
+  extending tip stem (`pathLength="1"`) and unfurling buds (`buds`) anchored at
+  each bud's exact stem axil.
+*/ -}}
+{{- $leaves := .leaves -}}
+{{- $buds := .buds -}}
+{{- $isGrowing := .isGrowing -}}
+{{- $activeBuds := cond $isGrowing $buds 0 -}}
+{{- $total := add $leaves $activeBuds -}}
+
+{{- /* Scale viewBox proportionally to total botanical span */ -}}
+{{- $vb := 300 -}}
+{{- if le $total 7 -}}
+  {{- $vb = 240 -}}
+{{- else if le $total 10 -}}
+  {{- $vb = 275 -}}
+{{- end -}}
+
+{{- /* Master quadratic Bezier control points */ -}}
+{{- $p0x := 8.0 -}}{{- $p0y := 8.0 -}}
+{{- $p1x := 96.0 -}}{{- $p1y := 102.0 -}}
+{{- $p2x := 231.0 -}}{{- $p2y := 277.0 -}}
+
+{{- /* 13-leaf botanical catalog along t in [0.14, 0.96] */ -}}
+{{- $catalog := slice
+  (dict "t" 0.14 "ang" -12.0 "sc" 0.86 "fill" "#3a967b")
+  (dict "t" 0.21 "ang" 102.0 "sc" 0.92 "fill" "#2c726e")
+  (dict "t" 0.28 "ang" -6.0  "sc" 1.02 "fill" "#3a967b")
+  (dict "t" 0.35 "ang" 98.0  "sc" 0.96 "fill" "#9a722a")
+  (dict "t" 0.42 "ang" -2.0  "sc" 1.06 "fill" "#2c726e")
+  (dict "t" 0.49 "ang" 105.0 "sc" 0.94 "fill" "#3a967b")
+  (dict "t" 0.56 "ang" 3.0   "sc" 1.00 "fill" "#3a967b")
+  (dict "t" 0.63 "ang" 108.0 "sc" 0.88 "fill" "#2c726e")
+  (dict "t" 0.70 "ang" 8.0   "sc" 0.92 "fill" "#9a722a")
+  (dict "t" 0.77 "ang" 112.0 "sc" 0.82 "fill" "#3a967b")
+  (dict "t" 0.84 "ang" 14.0  "sc" 0.80 "fill" "#2c726e")
+  (dict "t" 0.90 "ang" 116.0 "sc" 0.74 "fill" "#3a967b")
+  (dict "t" 0.96 "ang" 52.0  "sc" 0.76 "fill" "#9a722a")
+-}}
+
+{{- /* Helper math: De Casteljau split at tBase */ -}}
+{{- $lastBase := index $catalog (sub $leaves 1) -}}
+{{- $tBase := float $lastBase.t -}}
+{{- $uBase := sub 1.0 $tBase -}}
+
+{{- $aBaseX := add (mul $uBase $p0x) (mul $tBase $p1x) -}}
+{{- $aBaseY := add (mul $uBase $p0y) (mul $tBase $p1y) -}}
+{{- $bBaseX := add (mul $uBase $p1x) (mul $tBase $p2x) -}}
+{{- $bBaseY := add (mul $uBase $p1y) (mul $tBase $p2y) -}}
+{{- $cBaseX := add (mul $uBase $aBaseX) (mul $tBase $bBaseX) -}}
+{{- $cBaseY := add (mul $uBase $aBaseY) (mul $tBase $bBaseY) -}}
+
+{{- /* Optional tip sub-curve [tBase, tEnd] when growing with buds */ -}}
+{{- $hasTip := and $isGrowing (gt $activeBuds 0) -}}
+{{- $s1x := 0.0 -}}{{- $s1y := 0.0 -}}{{- $cEndX := 0.0 -}}{{- $cEndY := 0.0 -}}
+{{- if $hasTip -}}
+  {{- $lastTotal := index $catalog (sub $total 1) -}}
+  {{- $tEnd := float $lastTotal.t -}}
+  {{- $uEnd := sub 1.0 $tEnd -}}
+  {{- $aEndX := add (mul $uEnd $p0x) (mul $tEnd $p1x) -}}
+  {{- $aEndY := add (mul $uEnd $p0y) (mul $tEnd $p1y) -}}
+  {{- $bEndX := add (mul $uEnd $p1x) (mul $tEnd $p2x) -}}
+  {{- $bEndY := add (mul $uEnd $p1y) (mul $tEnd $p2y) -}}
+  {{- $cEndX = add (mul $uEnd $aEndX) (mul $tEnd $bEndX) -}}
+  {{- $cEndY = add (mul $uEnd $aEndY) (mul $tEnd $bEndY) -}}
+  {{- $r := div $tBase $tEnd -}}
+  {{- $ur := sub 1.0 $r -}}
+  {{- $s1x = add (mul $ur $aEndX) (mul $r $cEndX) -}}
+  {{- $s1y = add (mul $ur $aEndY) (mul $r $cEndY) -}}
+{{- end -}}
+
+{{- /* Secondary delicate dotted tendril scaled to tBase */ -}}
+{{- $tendMidX := add 14.0 (mul $tBase 104.0) -}}
+{{- $tendMidY := add 4.0 (mul $tBase 42.0) -}}
+{{- $tendEndX := add 22.0 (mul $tBase 158.0) -}}
+{{- $tendEndY := add 12.0 (mul $tBase 92.0) -}}
+
+<svg class="botanical-svg" viewBox="0 0 {{ $vb }} {{ $vb }}" fill="none" aria-hidden="true" focusable="false">
+  <path d="M{{ printf "%.1f %.1f" $p0x $p0y }}Q{{ printf "%.1f %.1f %.1f %.1f" $aBaseX $aBaseY $cBaseX $cBaseY }}" stroke="#2c726e" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M10 8Q{{ printf "%.1f %.1f %.1f %.1f" $tendMidX $tendMidY $tendEndX $tendEndY }}" stroke="#3a967b" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="2.5 5.5" opacity=".72"/>
+  {{- if $hasTip }}
+  <path class="botanical-stem-tip" pathLength="1" d="M{{ printf "%.1f %.1f" $cBaseX $cBaseY }}Q{{ printf "%.1f %.1f %.1f %.1f" $s1x $s1y $cEndX $cEndY }}" stroke="#2c726e" stroke-width="1.8" stroke-linecap="round"/>
+  {{- end }}
+  {{- range $i, $leaf := first $total $catalog }}
+    {{- $t := float $leaf.t -}}
+    {{- $u := sub 1.0 $t -}}
+    {{- $ax := add (mul $u (add (mul $u $p0x) (mul $t $p1x))) (mul $t (add (mul $u $p1x) (mul $t $p2x))) -}}
+    {{- $ay := add (mul $u (add (mul $u $p0y) (mul $t $p1y))) (mul $t (add (mul $u $p1y) (mul $t $p2y))) -}}
+    {{- $isBud := ge $i $leaves -}}
+    {{- if $isBud }}
+      {{- $budIdx := add (sub $i $leaves) 1 }}
+  <g class="botanical-bud botanical-bud--{{ $budIdx }}" style="transform-origin:{{ printf "%.1fpx %.1fpx" $ax $ay }}">
+    <g transform="translate({{ printf "%.1f %.1f" $ax $ay }}) rotate({{ $leaf.ang }}) scale({{ $leaf.sc }})">
+      <path d="M0 0C12-11 29-10 42 0 29 10 12 11 0 0Z" fill="{{ $leaf.fill }}" opacity=".9"/>
+      <path d="M1 0Q19-1 35 0" stroke="#f7fafc" stroke-width=".9" stroke-linecap="round" opacity=".55"/>
+    </g>
+  </g>
+    {{- else }}
+  <g transform="translate({{ printf "%.1f %.1f" $ax $ay }}) rotate({{ $leaf.ang }}) scale({{ $leaf.sc }})">
+    <path d="M0 0C13-12 31-11 45 0 31 11 13 12 0 0Z" fill="{{ $leaf.fill }}" opacity=".9"/>
+    <path d="M1 0Q20-1 38 0" stroke="#f7fafc" stroke-width=".9" stroke-linecap="round" opacity=".55"/>
+  </g>
+    {{- end }}
+  {{- end }}
+</svg>

@@ -1,0 +1,32 @@
+/* ==========================================================================
+   TKWA Module: Responsive Gallery Grid
+   Loaded strictly when the gallery shortcode is used.
+   ========================================================================== */
+
+.tkwa-gallery {
+  display: grid;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  align-items: start;
+}
+
+.tkwa-gallery--cols-3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+}
+
+.tkwa-gallery figure {
+  margin: 0;
+}
+
+.tkwa-gallery img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--dur-base) ease;
+}
+
+.tkwa-gallery img:hover {
+  box-shadow: var(--shadow-md);
+}

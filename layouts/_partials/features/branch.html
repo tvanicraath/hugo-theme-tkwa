@@ -1,0 +1,20 @@
+{{- /*
+  TKWA Feature Renderer: Botanical Corner Branches
+  Emits 0 bytes when branch.show == false.
+*/ -}}
+{{- $b := .branch -}}
+{{- if not $b.show -}}{{- return -}}{{- end -}}
+
+{{- range $corner := $b.corners -}}
+  {{- $isGrowing := not (not (index $b.growing $corner)) -}}
+  {{- $style := printf "--botanical-size:%s;" $b.size -}}
+  {{- if $isGrowing -}}
+    {{- $style = printf "%s--branch-start-scale:%s;" $style $b.startScale -}}
+  {{- end -}}
+  {{- $svgKey := printf "branch-%d-%d-%t" $b.leaves $b.buds $isGrowing -}}
+  <div class="botanical-corner botanical-corner--{{ $corner }}{{ if $isGrowing }} is-growing{{ end }}" style="{{ $style | safeCSS }}"{{ if $isGrowing }} data-scroll-driven="1"{{ end }} aria-hidden="true">
+    <div class="botanical-orient">
+      {{- partialCached "features/branch-svg.html" (dict "leaves" $b.leaves "buds" $b.buds "isGrowing" $isGrowing) $svgKey -}}
+    </div>
+  </div>
+{{- end -}}

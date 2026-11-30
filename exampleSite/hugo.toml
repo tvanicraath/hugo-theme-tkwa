@@ -1,0 +1,92 @@
+baseURL = "https://example.org/"
+locale = "en"
+title = "Sora Botanical Studio"
+theme = "tkwa"
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 10
+
+[minify]
+  minifyOutput = true
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)'], ['$', '$']]
+
+[outputs]
+  home = ["HTML", "JSON", "RSS"]
+
+[params]
+  themeName = "TKWA"
+  env = "production"
+  homePageTitle = "Sora Botanical Studio"
+  description = """
+Editorial printmaker, computational botanist,
+and quiet web archivist."""
+  profileImage = "images/portrait.svg"
+  profileImageSize = 184
+  inlineCSS = true
+  showAttribution = true
+  search = true
+  postDateFormat = "2006-Jan-02"
+  notFoundHeading = "404 — Page Not Found"
+  notFoundText = "The trail ends here. Return to the archive below."
+
+  [params.author]
+    name = "Sora Takahashi"
+    email = "sora@example.org"
+
+  [params.branch]
+    show = true
+    position = "both"
+    leaves = 7
+    size = 22
+    growth = 11
+
+  [params.paper]
+    show = true
+    grain = "cotton"
+
+  [params.sections.works]
+    statusTitle = "Edition Status"
+    [params.sections.works.branch]
+      show = true
+      position = "bottom-right"
+      leaves = 6
+      size = 20
+      growth = 14
+
+  [params.social]
+    github = "https://github.com/tvanicraath/hugo-theme-tkwa"
+    mastodon = "https://mathstodon.xyz/@example"
+    orcid = "https://orcid.org/0000-0000-0000-0000"
+    bluesky = "https://bsky.app/profile/example.org"
+    mail = "sora@example.org"
+
+[[menu.main]]
+  identifier = "works"
+  name = "Works"
+  url = "/works/"
+  weight = 1
+
+[[menu.main]]
+  identifier = "notes"
+  name = "Notes"
+  url = "/notes/"
+  weight = 2
+
+[[menu.main]]
+  identifier = "minimal"
+  name = "Minimal"
+  url = "/minimal/"
+  weight = 3
