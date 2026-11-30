@@ -10,9 +10,9 @@
 */ -}}
 {{- $page := .page -}}
 {{- $raw := strings.TrimSpace (string (.src | default "")) -}}
-{{- if not $raw -}}{{- return "" -}}{{- end -}}
-{{- $clean := strings.TrimPrefix "./" $raw -}}
 {{- $img := "" -}}
+{{- if $raw -}}
+{{- $clean := strings.TrimPrefix "./" $raw -}}
 {{- if $page -}}
   {{- $img = $page.Resources.GetMatch $clean -}}
   {{- if and (not $img) $page.Parent -}}
@@ -24,5 +24,6 @@
 {{- end -}}
 {{- if not $img -}}
   {{- $img = resources.Get (strings.TrimPrefix "/" $raw) -}}
+{{- end -}}
 {{- end -}}
 {{- return $img -}}

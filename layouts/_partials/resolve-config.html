@@ -7,10 +7,8 @@
     4. [params.sections.<lower .Section>]
     5. Global site.Params
 */ -}}
-{{- $cached := .Store.Get "tkwa.cfg" -}}
-{{- if $cached -}}
-  {{- return $cached -}}
-{{- end -}}
+{{- $cfg := .Store.Get "tkwa.cfg" -}}
+{{- if not $cfg -}}
 
 {{- $sources := slice .Params -}}
 {{- range .Ancestors -}}
@@ -87,7 +85,7 @@
 {{- $paperRaw := partial "resolve-feature.html" (dict "sources" $sources "key" "paper") -}}
 {{- $paper := partial "features/paper-config.html" $paperRaw -}}
 
-{{- $cfg := dict
+{{- $cfg = dict
   "sidebar" $sidebarCfg.mode
   "sidebarCfg" $sidebarCfg
   "statusTitle" $statusTitle
@@ -99,4 +97,5 @@
 -}}
 
 {{- .Store.Set "tkwa.cfg" $cfg -}}
+{{- end -}}
 {{- return $cfg -}}
