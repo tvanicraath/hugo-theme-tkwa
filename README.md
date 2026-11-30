@@ -1,6 +1,6 @@
 # TKWA — Minimalist Hugo Theme
 
-**TKWA** is a lean, zero-dependency Hugo theme (**Hugo Extended v0.146+**) inspired by [Tokiwa](https://github.com/heyeshuang/hugo-theme-tokiwa) and designed for academics, writers, photographers, and more. It runs on native Hugo Pipes, CSS custom properties, semantic HTML5 `<details>` disclosures, and build-time MathML (`transform.ToMath`) with zero external runtime dependencies.
+**TKWA** is a lean, zero-dependency Hugo theme (**Hugo Extended v0.166+**) inspired by [Tokiwa](https://github.com/heyeshuang/hugo-theme-tokiwa) and designed for academics, writers, photographers, and more. It runs on native Hugo Pipes, CSS custom properties, semantic HTML5 `<details>` disclosures, and build-time MathML (`transform.ToMath`) with zero external runtime dependencies.
 
 ![TKWA Theme Preview](images/screenshot.png)
 
@@ -21,7 +21,7 @@
 
 ## Installation
 
-> **Requirement:** **Hugo Extended v0.146.0+** (Extended is required for build-time WebP conversion of raster `profileImage`, `cover`, `figure`, and `credit` images).
+> **Requirement:** **Hugo Extended v0.166.0+** (Extended is required for build-time WebP conversion of raster `profileImage`, `cover`, `figure`, and `credit` images).
 
 ### Hugo Module (`go.mod` included)
 
