@@ -27,7 +27,7 @@
     <link>{{ .Permalink }}</link>
     <description>Recent content {{ if ne .Title site.Title }}{{ with .Title }}in {{ . }} {{ end }}{{ end }}on {{ site.Title }}</description>
     <generator>Hugo</generator>
-    {{- with site.Language.Locale }}
+    {{- with partial "site-language.html" . }}
     <language>{{ . }}</language>
     {{- end }}
     {{- with $authorEmail }}

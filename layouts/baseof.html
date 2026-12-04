@@ -1,5 +1,5 @@
 {{- $cfg := partial "resolve-config.html" . -}}
-{{- $lang := site.Language.Locale | default site.Language.Lang | default "en" -}}
+{{- $lang := partial "site-language.html" . | default site.Language.Lang | default "en" -}}
 <!DOCTYPE html>
 <html lang="{{ $lang }}">
 <head>
