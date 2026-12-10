@@ -35,7 +35,7 @@ Editorial printmaker, computational botanist,
 and quiet web archivist."""
   profileImage = "images/portrait.svg"
   profileImageSize = 184
-  inlineCSS = true
+  inlineCSS = false
   showAttribution = true
   search = true
   postDateFormat = "2006-Jan-02"
@@ -86,7 +86,13 @@ and quiet web archivist."""
   weight = 2
 
 [[menu.main]]
+  identifier = "prospectus"
+  name = "Prospectus"
+  url = "/prospectus/"
+  weight = 3
+
+[[menu.main]]
   identifier = "minimal"
   name = "Minimal"
   url = "/minimal/"
-  weight = 3
+  weight = 4

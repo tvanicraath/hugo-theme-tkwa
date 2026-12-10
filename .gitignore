@@ -1,3 +1,4 @@
+FROM_TOKIWA.md
 .DS_Store
 .hugo_build.lock
 public/

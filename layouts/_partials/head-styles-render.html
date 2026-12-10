@@ -1,9 +1,11 @@
 {{- /*
   TKWA Cached CSS Compiler (partialCached)
-  Concatenates the 5 core layers + only active feature modules,
-  minifying and either inlining or emitting SHA-384 <link>.
+  - Default (inline = false): emits one shared SHA-384 fingerprinted <link> for the
+    5 core layers plus one individual SHA-384 fingerprinted <link> per active module
+    so navigating between pages reuses the browser-cached copies of shared modules.
+  - Opt-in (inline = true): concatenates core + active modules into one minified <style>.
 */ -}}
-{{- $bundle := slice
+{{- $coreLayers := slice
   (resources.Get "css/01-tokens.css")
   (resources.Get "css/02-base.css")
   (resources.Get "css/03-layout.css")
@@ -11,18 +13,23 @@
   (resources.Get "css/05-botanical-dark.css")
 -}}
 
-{{- range .mods -}}
-  {{- with resources.Get (printf "css/modules/%s.css" .) -}}
-    {{- $bundle = $bundle | append . -}}
-  {{- end -}}
-{{- end -}}
-
-{{- $outName := printf "css/tkwa-%s.css" .key -}}
-{{- $css := $bundle | resources.Concat $outName | minify -}}
-
 {{- if .inline -}}
+  {{- $bundle := $coreLayers -}}
+  {{- range .mods -}}
+    {{- with resources.Get (printf "css/modules/%s.css" .) -}}
+      {{- $bundle = $bundle | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $outName := printf "css/tkwa-%s.css" .key -}}
+  {{- $css := $bundle | resources.Concat $outName | minify -}}
 <style>{{ $css.Content | safeCSS }}</style>
 {{- else -}}
-  {{- $fp := $css | fingerprint "sha384" -}}
-<link rel="stylesheet" href="{{ $fp.RelPermalink }}" integrity="{{ $fp.Data.Integrity }}" crossorigin="anonymous">
+  {{- $core := $coreLayers | resources.Concat "css/tkwa-core.css" | minify | fingerprint "sha384" -}}
+<link rel="stylesheet" href="{{ $core.RelPermalink }}" integrity="{{ $core.Data.Integrity }}" crossorigin="anonymous">
+  {{- range .mods -}}
+    {{- with resources.Get (printf "css/modules/%s.css" .) -}}
+      {{- $mod := . | minify | fingerprint "sha384" -}}
+<link rel="stylesheet" href="{{ $mod.RelPermalink }}" integrity="{{ $mod.Data.Integrity }}" crossorigin="anonymous">
+    {{- end -}}
+  {{- end -}}
 {{- end -}}

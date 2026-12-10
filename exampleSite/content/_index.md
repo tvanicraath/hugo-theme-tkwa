@@ -14,6 +14,7 @@ Every visual accent stays quiet so typography and substance lead: native build-t
 - **[Works & Publications](works/)** — Universal `entry` cards with deep-linkable `#id` anchors, expandable abstracts, and section-level `[branch]` overrides.
 - **[Field Notes — Folio IV](works/field-notes/)** — Spotlight sidebar (`cover`, `heading`, `status`), `readingMode = "book"`, laid paper grain, responsive `gallery`, `credit` cards, and code syntax highlighting.
 - **[Notes Archive](notes/)** — Dated chronological listing with Table of Contents, code blocks, and MathML proofs.
+- **[Studio Prospectus](prospectus/)** — Embedded responsive `pdf` reader shortcode with desktop toolbar and mobile document-card fallback (`pdf-reader.css` tree-shaken strictly to this page).
 - **[Minimal Page](minimal/)** — Disables `[branch]`, `[paper]`, and `search` to verify true **0-byte tree-shaking**.
 
 ## Contact

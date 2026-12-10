@@ -244,6 +244,24 @@ math[display="block"] {
   font-weight: 650;
 }
 
+.c-rich-text a strong,
+.c-rich-text a b {
+  color: inherit;
+}
+
+.c-rich-text :is(a:has(strong, b), strong > a, b > a):where(:not(.icon):not(.credit-pill-link):not(.credit-card-name)) {
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(color-mix(in srgb, currentColor 40%, transparent), color-mix(in srgb, currentColor 40%, transparent));
+  background-position: 0 100%, 0 100%;
+  background-size: 0% 1.5px, 100% 1px;
+}
+
+.c-rich-text :is(a:has(strong, b), strong > a, b > a):where(:not(.icon):not(.credit-pill-link):not(.credit-card-name)):hover,
+.c-rich-text :is(a:has(strong, b), strong > a, b > a):where(:not(.icon):not(.credit-pill-link):not(.credit-card-name)):focus-visible {
+  background-size: 100% 1.5px, 100% 1px;
+}
+
 .c-rich-text em,
 .c-rich-text i {
   font-style: italic;

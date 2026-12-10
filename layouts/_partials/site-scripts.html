@@ -1,17 +1,30 @@
 {{- /*
-  TKWA Deferred SRI-Fingerprinted JS Bundle + Conditional Search Module
+  TKWA Tree-Shaken Deferred SRI-Fingerprinted JS Modules
+  Emits individual fingerprinted scripts strictly on pages that need them so
+  shared scripts stay browser-cached across pages and unused scripts add 0 bytes.
 */ -}}
 {{- $cfg := partial "resolve-config.html" . -}}
-{{- $coreJS := slice
-  (resources.Get "js/theme-toggle.js")
-  (resources.Get "js/email-obfuscation.js")
-  (resources.Get "js/collapsible-anchor.js")
-  (resources.Get "js/scroll-progress.js")
-  | resources.Concat "js/tkwa.js"
-  | minify
-  | fingerprint "sha384"
--}}
-<script src="{{ $coreJS.RelPermalink }}" integrity="{{ $coreJS.Data.Integrity }}" crossorigin="anonymous" defer></script>
+
+{{- $themeJS := resources.Get "js/theme-toggle.js" | minify | fingerprint "sha384" -}}
+<script src="{{ $themeJS.RelPermalink }}" integrity="{{ $themeJS.Data.Integrity }}" crossorigin="anonymous" defer></script>
+
+{{- if or (.HasShortcode "email") (in .Content "email-obfuscate") -}}
+  {{- $emailJS := resources.Get "js/email-obfuscation.js" | minify | fingerprint "sha384" -}}
+<script src="{{ $emailJS.RelPermalink }}" integrity="{{ $emailJS.Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{- end -}}
+
+{{- $hasCollapsibles := or (.HasShortcode "collapsible") (.HasShortcode "entry") (.HasShortcode "spoiler") (gt (len (findRE "(?i)<details[\\s>]" .Content 1)) 0) -}}
+{{- $hasAnchors := or (and .Params.toc (in .TableOfContents "<li")) (in .Content "href=\"#") -}}
+{{- if or $hasCollapsibles $hasAnchors -}}
+  {{- $anchorJS := resources.Get "js/collapsible-anchor.js" | minify | fingerprint "sha384" -}}
+<script src="{{ $anchorJS.RelPermalink }}" integrity="{{ $anchorJS.Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{- end -}}
+
+{{- if $cfg.branch.hasGrowing -}}
+  {{- $scrollJS := resources.Get "js/scroll-progress.js" | minify | fingerprint "sha384" -}}
+<script src="{{ $scrollJS.RelPermalink }}" integrity="{{ $scrollJS.Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{- end -}}
+
 {{- if and $cfg.search (ne $cfg.sidebar "spotlight") -}}
   {{- $searchJS := resources.Get "js/search.js" | minify | fingerprint "sha384" -}}
 <script type="module" src="{{ $searchJS.RelPermalink }}" integrity="{{ $searchJS.Data.Integrity }}" crossorigin="anonymous"></script>

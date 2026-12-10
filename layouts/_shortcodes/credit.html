@@ -25,7 +25,12 @@
 {{- if $imageArg -}}
   {{- if or (hasPrefix $imageArg "http://") (hasPrefix $imageArg "https://") -}}
     {{- with try (resources.GetRemote $imageArg) -}}
-      {{- if not .Err -}}{{- $img = .Value -}}{{- end -}}
+      {{- if and (not .Err) .Value -}}
+        {{- $u := urls.Parse $imageArg -}}
+        {{- $base := path.Base $u.Path -}}
+        {{- if or (not $base) (eq $base "/") (eq $base ".") -}}{{- $base = "avatar.img" -}}{{- end -}}
+        {{- $img = .Value | resources.Copy (printf "avatars/%s-%s" (substr (md5 $imageArg) 0 8) $base) -}}
+      {{- end -}}
     {{- end -}}
     {{- if not $img -}}{{- $fallbackURL = $imageArg -}}{{- end -}}
   {{- else -}}
@@ -37,7 +42,9 @@
 {{- else if $github -}}
   {{- $ghURL := printf "https://github.com/%s.png" $github -}}
   {{- with try (resources.GetRemote $ghURL) -}}
-    {{- if not .Err -}}{{- $img = .Value -}}{{- end -}}
+    {{- if and (not .Err) .Value -}}
+      {{- $img = .Value | resources.Copy (printf "avatars/%s.png" $github) -}}
+    {{- end -}}
   {{- end -}}
   {{- if not $img -}}
     {{- $fallbackURL = printf "https://github.com/%s.png?size=100" $github -}}

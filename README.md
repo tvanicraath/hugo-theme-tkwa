@@ -12,7 +12,7 @@
 - **Customizable Botanical Branches (`[branch]`):** Parametric inline SVG corner branches whose visibility, corners (`position`), base leaf count (`leaves`), responsive size (`size`), scroll growth (`growth`), and unfurling tip buds (`buds`) cascade with natural overrides across site, section, page type, folder, and individual pages.
 - **Cotton Rag Paper Grain (`[paper]`):** Tiled SVG `<feTurbulence>` texture (`cotton`, `laid`, or `fine` presets) with theme-aware `multiply` / `screen` blending so type feels pressed into paper rather than lit on glass.
 - **Botanical Light & Dark Themes:** Discreet top-right sun/moon switch with (`localStorage` + `prefers-color-scheme`) and No-JS `@media (prefers-color-scheme: dark)` support.
-- **Tree-Shaken Per-Page CSS Modules:** Five small core layers (`01-tokens.css`–`05-botanical-dark.css`) plus ten optional modules under `assets/css/modules/` (`botanical.css`, `paper.css`, `spotlight.css`, `collapsibles.css`, `chroma.css`, `gallery.css`, `reading-modes.css`, `pdf-reader.css`, `archive.css`, `search.css`) bundled strictly on pages that use them.
+- **Tree-Shaken, Cache-Friendly Per-Page CSS & JS Modules:** Five small core CSS layers (`01-tokens.css`–`05-botanical-dark.css`) are bundled once (`tkwa-core`), while ten optional CSS modules under `assets/css/modules/` (`botanical.css`, `paper.css`, `spotlight.css`, `collapsibles.css`, `chroma.css`, `gallery.css`, `reading-modes.css`, `pdf-reader.css`, `archive.css`, `search.css`) and optional JS modules (`email-obfuscation.js`, `collapsible-anchor.js`, `scroll-progress.js`, `search.js`) are emitted as individual SHA-384 fingerprinted assets strictly on pages that use them — so shared modules stay browser-cached across page navigations and unused modules emit 0 bytes.
 - **Smart Asymmetric Collapsibles:** `entry`, `collapsible`, and `spoiler` shortcodes estimate content height at build time.
 - **Zero-JS Build-Time MathML:** Compiles `$...$`, `$$...$$`, `\(...\)`, and `\[...\]` into native HTML5 `<math>` at build time.
 - **Selective Icons & Local Font Embedding:** Ships 64 monochrome line SVG icons while only icons configured in `[params.social]` are embedded.
@@ -66,10 +66,10 @@ See `exampleSite/` for a complete starter setup.
 
 ## Configuration Cascade & Customization
 
-Settings for `sidebar`, `statusTitle`, `spacing`, `readingMode`, `branch`, and `paper` resolve separately in **most-specific-first** order:
+Settings for `sidebar`, `statusTitle`, `spacing`, `readingMode`, `search`, `branch`, and `paper` resolve separately in **most-specific-first** order:
 
 1. Page front matter (`+++ ... +++`)
-2. Ancestor folder `_index.md` front matter (nearest parent up to root)
+2. Ancestor section `_index.md` front matter (nearest parent section up to site root, excluding home `_index.md`)
 3. `[params.types.<type>]` in `hugo.toml`
 4. `[params.sections.<section>]` in `hugo.toml`
 5. Global `[params]` in `hugo.toml`
@@ -83,7 +83,7 @@ Feature maps (`[branch]`, `[paper]`) deep-merge property by property — overrid
 | `themeName` | `"TKWA"` | Theme name displayed in the aside attribution |
 | `profileImage` | unset | Path under `assets/` (converted to `2x` Retina WebP) or `static/` |
 | `profileImageSize` | `184` | Circular portrait size in px |
-| `inlineCSS` | `true` | Inline per-page CSS in `<head>` (`false` uses fingerprinted `<link>` tags) |
+| `inlineCSS` | `false` | Emit per-module SHA-384 fingerprinted `<link>` tags for cross-page browser caching (`true` inlines each page's combined CSS in `<head>`) |
 | `showAttribution` | `true` | Show attribution line in aside |
 | `spacing` | `"default"` | Density rhythm: `"compact"`, `"default"`, or `"relaxed"` |
 | `readingMode` | `"default"` | `"default"` (sans prose) or `"book"` (serif monograph prose with hyphenation) |

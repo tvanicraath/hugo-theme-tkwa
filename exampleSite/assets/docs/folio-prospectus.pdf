@@ -1,0 +1,74 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>
+endobj
+6 0 obj
+<< /Length 956 >>
+stream
+BT
+0.004 0.318 0.227 rg
+/F2 22 Tf
+72 720 Td
+(Sora Botanical Studio) Tj
+0.616 0.188 0.447 rg
+/F2 12 Tf
+0 -24 Td
+(Folio Prospectus  |  TKWA PDF Reader Demo) Tj
+ET
+0.718 0.859 0.816 RG
+1 w
+72 682 m 540 682 l S
+BT
+0.176 0.216 0.282 rg
+/F1 11 Tf
+72 652 Td
+(This lightweight sample PDF demonstrates TKWA's embedded pdf shortcode.) Tj
+0 -20 Td
+(On desktop browsers with inline PDF support, it renders inside a responsive) Tj
+0 -16 Td
+(framed reader with Open and Download actions. On phones, touch devices, and) Tj
+0 -16 Td
+(browsers without inline PDF support, it collapses gracefully to a clean card.) Tj
+0 -32 Td
+/F2 13 Tf
+0.004 0.318 0.227 rg
+(Press Specifications) Tj
+0 -20 Td
+/F1 11 Tf
+0.176 0.216 0.282 rg
+(- Stock: 300 gsm cotton rag, laid grain) Tj
+0 -16 Td
+(- Ink: Pine evergreen (#027a56) & muted plum (#9d3072)) Tj
+0 -16 Td
+(- Edition: 40 numbered prints, Spring 2026) Tj
+0 -16 Td
+(- Built with zero external dependencies and native Hugo Pipes) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000393 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1399
+%%EOF

@@ -47,7 +47,7 @@
   {{- $mods = $mods | append "reading-modes" -}}
 {{- end -}}
 
-{{- $inline := true -}}
+{{- $inline := false -}}
 {{- if isset site.Params "inlinecss" -}}
   {{- $inline = not (not site.Params.inlinecss) -}}
 {{- end -}}
