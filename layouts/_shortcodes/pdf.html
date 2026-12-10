@@ -1,8 +1,9 @@
 {{- /*
   TKWA Shortcode: pdf
-  Responsive embedded PDF viewer on desktop with a sleek toolbar, gracefully
-  collapsing to an editorial document card (Open / Download) on phones, touch
-  devices, and browsers without inline PDF support.
+  Minimalist botanical-plate PDF viewer: floating leafy titlebar pill (matching
+  search & credit pills) with clickable serif title, build-time file size, and a
+  minimal down-arrow-with-baseline download icon, paired with a leaf-nodded <object>.
+  Collapses cleanly to just the pill on mobile / touch / non-PDF browsers.
   Usage: {{< pdf "document.pdf" >}} or {{< pdf src="document.pdf" title="CV" >}}
 */ -}}
 {{- $src := "" -}}
@@ -17,40 +18,49 @@
 {{- $file := path.Base $src -}}
 {{- $label := $title | default $file -}}
 {{- $resolved := $src -}}
+{{- $sizeLabel := "" -}}
 {{- $pdfRes := partial "resolve-image.html" (dict "page" .Page "src" $src) -}}
 {{- if $pdfRes -}}
   {{- $resolved = $pdfRes.RelPermalink -}}
+  {{- $bytes := len $pdfRes.Content -}}
+  {{- if ge $bytes 1048576 -}}
+    {{- $sizeLabel = printf "%.1f MB" (div (float $bytes) 1048576.0) -}}
+  {{- else if ge $bytes 10240 -}}
+    {{- $sizeLabel = printf "%.0f KB" (div (float $bytes) 1024.0) -}}
+  {{- else if ge $bytes 1024 -}}
+    {{- $sizeLabel = printf "%.1f KB" (div (float $bytes) 1024.0) -}}
+  {{- else if gt $bytes 0 -}}
+    {{- $sizeLabel = printf "%d B" $bytes -}}
+  {{- end -}}
 {{- else if not (or (hasPrefix $src "http://") (hasPrefix $src "https://")) -}}
   {{- $resolved = $src | relURL -}}
 {{- end -}}
 
-<div class="pdf-reader">
-  <div class="pdf-reader-card">
-    <div class="pdf-reader-meta">
-      <svg class="pdf-reader-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-        <polyline points="14 2 14 8 20 8"/>
-        <line x1="8" y1="13" x2="16" y2="13"/>
-        <line x1="8" y1="17" x2="13" y2="17"/>
+<figure class="pdf-reader">
+  <figcaption class="pdf-reader-bar">
+    <div class="pdf-reader-info">
+      <a class="pdf-reader-title" href="{{ $resolved }}" target="_blank" rel="noopener" title="Open {{ $label }} in new tab">{{ $label }}</a>
+      {{- if or (ne $label $file) $sizeLabel }}
+      <span class="pdf-reader-file">
+        {{- if ne $label $file }}{{ $file }}{{ end -}}
+        {{- if and (ne $label $file) $sizeLabel }} · {{ end -}}
+        {{- with $sizeLabel }}{{ . }}{{ end -}}
+      </span>
+      {{- end }}
+    </div>
+    <a class="pdf-reader-download icon" href="{{ $resolved }}" download title="Download {{ $file }}" aria-label="Download {{ $file }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M12 4v11"/>
+        <path d="m7.5 10.5 4.5 4.5 4.5-4.5"/>
+        <path d="M5 19h14"/>
       </svg>
-      <div class="pdf-reader-info">
-        <span class="pdf-reader-title">{{ $label }}</span>
-        {{- if ne $label $file }}
-        <span class="pdf-reader-file">{{ $file }}</span>
-        {{- end }}
-      </div>
-    </div>
-    <div class="pdf-reader-actions">
-      <a class="pdf-reader-btn pdf-reader-btn--primary icon" href="{{ $resolved }}" target="_blank" rel="noopener">Open PDF</a>
-      <a class="pdf-reader-btn icon" href="{{ $resolved }}" download>Download</a>
-    </div>
-  </div>
+    </a>
+  </figcaption>
 
   <object class="pdf-reader-object" data="{{ $resolved }}#view=FitH" type="application/pdf" aria-label="{{ $label }}">
     <div class="pdf-reader-fallback">
-      <p>Inline PDF preview is unavailable in this browser.</p>
-      <a class="pdf-reader-btn pdf-reader-btn--primary icon" href="{{ $resolved }}" target="_blank" rel="noopener">Open {{ $file }}</a>
+      <p>Inline preview unavailable — <a href="{{ $resolved }}" target="_blank" rel="noopener">open {{ $file }} ↗</a></p>
     </div>
   </object>
-</div>
+</figure>
 <script>if(navigator.pdfViewerEnabled===false){document.currentScript.previousElementSibling.classList.add('pdf-reader--no-embed')}</script>

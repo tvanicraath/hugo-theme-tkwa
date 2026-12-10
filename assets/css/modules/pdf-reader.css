@@ -1,103 +1,119 @@
 /* ==========================================================================
    TKWA Module: Embedded PDF Viewer
    Loaded strictly when the pdf shortcode is used.
-   Desktop: sleek top action bar + responsive <object> viewer.
-   Mobile / touch / non-PDF browsers: clean editorial document card (0 empty space).
+   Leafy titlebar pill (matching search & credit pills) + minimal download icon,
+   paired with a leaf-nodded <object> frame (16px 4px 16px 16px).
    ========================================================================== */
 
 .pdf-reader {
   margin: var(--space-md) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
 }
 
-.pdf-reader-card {
+.pdf-reader-bar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 1rem;
-  padding: 0.85rem 1.05rem;
+  gap: 0.5rem 0.9rem;
+  margin: 0 !important;
+  padding: 0.42rem 0.55rem 0.42rem 0.95rem;
+  text-align: left !important;
+  font-style: normal !important;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  border-radius: 16px 4px 16px 16px;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
 }
 
-.pdf-reader-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  min-width: 0;
-}
-
-.pdf-reader-icon {
-  width: 1.55rem;
-  height: 1.55rem;
-  flex-shrink: 0;
-  color: var(--accent-icon);
+.pdf-reader-bar:hover {
+  border-color: var(--accent-icon);
 }
 
 .pdf-reader-info {
   display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.6rem;
   min-width: 0;
 }
 
 .pdf-reader-title {
   font-family: var(--font-serif);
-  font-size: var(--step-0);
-  font-weight: 600;
+  font-size: var(--step--1);
+  font-weight: 500;
   color: var(--text-heading);
-  line-height: 1.3;
+  line-height: 1.35;
   overflow-wrap: anywhere;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  padding-bottom: 1px;
+  transition: background-size 240ms var(--ease-out), color var(--dur-fast) ease;
+}
+
+.pdf-reader-title::after {
+  content: " ↗";
+  font-family: var(--font-sans);
+  font-size: 0.72em;
+  color: var(--accent-icon);
+  opacity: 0.52;
+  transition: opacity var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.pdf-reader-title:hover,
+.pdf-reader-title:focus-visible {
+  color: var(--accent-primary);
+  background-color: transparent !important;
+  background-size: 100% 1px;
+}
+
+.pdf-reader-title:hover::after,
+.pdf-reader-title:focus-visible::after {
+  opacity: 1;
+  color: var(--accent-primary);
 }
 
 .pdf-reader-file {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.73rem;
+  letter-spacing: 0.02em;
   color: var(--text-muted);
+  opacity: 0.85;
   overflow-wrap: anywhere;
 }
 
-.pdf-reader-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.pdf-reader-btn {
+.pdf-reader-download {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.42rem 0.9rem;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-sans);
-  font-size: var(--step--1);
-  font-weight: 500;
-  line-height: 1.3;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-elevated);
-  color: var(--text-strong);
-  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: var(--accent-icon);
+  opacity: 0.7;
+  transition:
+    color var(--dur-fast) ease,
+    opacity var(--dur-fast) ease,
+    background-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
 }
 
-.pdf-reader-btn:hover,
-.pdf-reader-btn:focus-visible {
-  background: var(--bg-hover);
-  border-color: var(--accent-primary);
-  color: var(--accent-hover);
+.pdf-reader-download svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  display: block;
 }
 
-.pdf-reader-btn--primary {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
-  color: var(--bg-page);
-}
-
-.pdf-reader-btn--primary:hover,
-.pdf-reader-btn--primary:focus-visible {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: var(--bg-page);
+.pdf-reader-download:hover,
+.pdf-reader-download:focus-visible {
+  color: var(--accent-primary);
+  opacity: 1;
+  background-color: var(--bg-hover);
+  transform: translateY(1px);
 }
 
 .pdf-reader-object {
@@ -105,22 +121,9 @@
   width: 100%;
   height: min(85vh, 1000px);
   border: 1px solid var(--border-subtle);
-  border-top: 0;
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  border-radius: 16px 4px 16px 16px;
   background: var(--bg-elevated);
-}
-
-/* Desktop with active embed: connect toolbar cleanly to top of viewer */
-@media (min-width: 768px) and (pointer: fine) {
-  .pdf-reader:not(.pdf-reader--no-embed) .pdf-reader-card {
-    padding: 0.55rem 0.9rem;
-    border-radius: var(--radius-md) var(--radius-md) 0 0;
-  }
-
-  .pdf-reader:not(.pdf-reader--no-embed) .pdf-reader-icon {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
+  overflow: hidden;
 }
 
 /* Mobile, touch devices, or browsers reporting no inline PDF viewer */
@@ -133,31 +136,13 @@
     display: none;
   }
 
-  .pdf-reader-card {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1rem;
-    padding: 1.15rem;
-  }
-
-  .pdf-reader-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.6rem;
-  }
-
-  .pdf-reader-btn {
-    padding: 0.6rem 0.9rem;
+  .pdf-reader-bar {
+    padding: 0.55rem 0.65rem 0.55rem 1rem;
   }
 }
 
 .pdf-reader-fallback {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  padding: 2rem 1.25rem;
+  padding: 1.75rem 1rem;
   text-align: center;
   font-size: var(--step--1);
   color: var(--text-muted);
@@ -169,7 +154,7 @@
 
 @media print {
   .pdf-reader-object,
-  .pdf-reader-actions {
+  .pdf-reader-download {
     display: none !important;
   }
 }
