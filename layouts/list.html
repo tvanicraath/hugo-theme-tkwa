@@ -3,7 +3,7 @@
 {{- $isSpotlight := eq $cfg.sidebar "spotlight" -}}
 <article>
   {{- if and (not $isSpotlight) (not .Params.hideTitle) .Title }}
-  <header class="page-header">
+  <header class="page-header"{{ if $cfg.hideMobileTitle }} data-mobile-title="hide"{{ end }}>
     <h1 class="page-title">{{ .Title }}</h1>
   </header>
   {{- end }}

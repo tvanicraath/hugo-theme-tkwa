@@ -66,7 +66,7 @@ See `exampleSite/` for a complete starter setup.
 
 ## Configuration Cascade & Customization
 
-Settings for `sidebar`, `statusTitle`, `spacing`, `readingMode`, `search`, `branch`, and `paper` resolve separately in **most-specific-first** order:
+Settings for `sidebar`, `statusTitle`, `spacing`, `readingMode`, `mobileTitle`, `search`, `branch`, and `paper` resolve separately in **most-specific-first** order:
 
 1. Page front matter (`+++ ... +++`)
 2. Ancestor section `_index.md` front matter (nearest parent section up to site root, excluding home `_index.md`)
@@ -87,6 +87,7 @@ Feature maps (`[branch]`, `[paper]`) deep-merge property by property — overrid
 | `showAttribution` | `true` | Show attribution line in aside |
 | `spacing` | `"default"` | Density rhythm: `"compact"`, `"default"`, or `"relaxed"` |
 | `readingMode` | `"default"` | `"default"` (sans prose) or `"book"` (serif monograph prose with hyphenation) |
+| `mobileTitle` | `"auto"` | Mobile (`< 768px`) page title visibility: `"auto"` hides titles already highlighted in the main nav (keeps subpage titles visible), `true`/`"show"` always shows, `false`/`"hide"` always hides |
 | `sidebar` | auto | `"profile"` or `"spotlight"` shorthand (auto-activates `"spotlight"` when `cover` or `heading` is set), or a `[sidebar]` table (`mode`, `align`, `mobileAlign`, `imageAlign`, `mobileImageAlign`) |
 | `statusTitle` | `"Status"` | Heading above `status` in spotlight sidebars (e.g. `"Updates"`, `"Season"`, `"Tour"`) |
 | `notFoundHeading` | `"404 — Page Not Found"` | Custom 404 heading |

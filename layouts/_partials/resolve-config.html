@@ -39,6 +39,7 @@
 {{- $reading := "" -}}
 {{- $search := false -}}
 {{- $searchSeen := false -}}
+{{- $mobileTitle := "" -}}
 
 {{- range $src := $sources -}}
   {{- if reflect.IsMap $src -}}
@@ -72,12 +73,37 @@
         {{- $searchSeen = true -}}
       {{- end -}}
     {{- end -}}
+    {{- if and (not $mobileTitle) (isset $src "mobiletitle") -}}
+      {{- $mtRaw := index $src "mobiletitle" -}}
+      {{- if eq (printf "%T" $mtRaw) "bool" -}}
+        {{- $mobileTitle = cond $mtRaw "show" "hide" -}}
+      {{- else -}}
+        {{- $mt := lower (strings.TrimSpace (string $mtRaw)) -}}
+        {{- if or (eq $mt "show") (eq $mt "true") -}}
+          {{- $mobileTitle = "show" -}}
+        {{- else if or (eq $mt "hide") (eq $mt "false") -}}
+          {{- $mobileTitle = "hide" -}}
+        {{- else if eq $mt "auto" -}}
+          {{- $mobileTitle = "auto" -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 
 {{- if not $statusTitle -}}{{- $statusTitle = "Status" -}}{{- end -}}
 {{- if not $spacing -}}{{- $spacing = "default" -}}{{- end -}}
 {{- if not $reading -}}{{- $reading = "default" -}}{{- end -}}
+{{- if not $mobileTitle -}}{{- $mobileTitle = "auto" -}}{{- end -}}
+
+{{- $isNavPage := false -}}
+{{- $curRel := .RelPermalink -}}
+{{- range (site.Menus.main | default slice) -}}
+  {{- if and (not (or (hasPrefix .URL "http://") (hasPrefix .URL "https://"))) (eq $curRel (.URL | relLangURL)) -}}
+    {{- $isNavPage = true -}}
+  {{- end -}}
+{{- end -}}
+{{- $hideMobileTitle := or (eq $mobileTitle "hide") (and (eq $mobileTitle "auto") $isNavPage) -}}
 
 {{- /* Resolve extensible feature maps */ -}}
 {{- $sidebarCfg := partial "features/sidebar-config.html" (dict "sources" $sources "page" .) -}}
@@ -94,6 +120,8 @@
   "spacing" $spacing
   "reading" $reading
   "search" $search
+  "mobileTitle" $mobileTitle
+  "hideMobileTitle" $hideMobileTitle
   "branch" $branch
   "paper" $paper
 -}}

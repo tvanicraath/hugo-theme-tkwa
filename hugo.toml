@@ -30,6 +30,7 @@
   showAttribution = true
   spacing = "default"
   readingMode = "default"
+  mobileTitle = "auto"
   statusTitle = "Status"
   notFoundHeading = "404 — Page Not Found"
   notFoundText = "The requested page could not be found."
