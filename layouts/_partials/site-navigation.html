@@ -4,7 +4,8 @@
 {{- $cfg := partial "resolve-config.html" . -}}
 {{- $mainMenu := site.Menus.main | default slice -}}
 {{- $hasMenu := gt (len $mainMenu) 0 -}}
-{{- $rss := .OutputFormats.Get "RSS" | default (site.Home.OutputFormats.Get "RSS") -}}
+{{- $rss := .OutputFormats.Get "RSS" -}}
+{{- if not $rss -}}{{- $rss = site.Home.OutputFormats.Get "RSS" -}}{{- end -}}
 {{- $hasSearch := $cfg.search -}}
 {{- if or $hasMenu $rss $hasSearch -}}
 <nav class="site-nav" aria-label="Main navigation">

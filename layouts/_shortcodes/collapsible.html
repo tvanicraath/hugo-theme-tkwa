@@ -15,7 +15,7 @@
   <h3 class="collapsible-title">{{ . | $.Page.RenderString }}</h3>
   {{- end }}
   <details class="collapsible-details" style="{{ $timing | safeCSS }}"{{ if $open }} open{{ end }}>
-    <summary class="collapsible-summary">[{{ $label }}]</summary>
+    <summary class="collapsible-summary">{{ $label }}</summary>
     <div class="collapsible-content">
       <div class="collapsible-inner">
         {{- $innerHTML -}}

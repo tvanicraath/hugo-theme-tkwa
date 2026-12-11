@@ -13,7 +13,7 @@
 - **Cotton Rag Paper Grain (`[paper]`):** Tiled SVG `<feTurbulence>` texture (`cotton`, `laid`, or `fine` presets) with theme-aware `multiply` / `screen` blending so type feels pressed into paper rather than lit on glass.
 - **Botanical Light & Dark Themes:** Discreet top-right sun/moon switch with (`localStorage` + `prefers-color-scheme`) and No-JS `@media (prefers-color-scheme: dark)` support.
 - **Tree-Shaken, Cache-Friendly Per-Page CSS & JS Modules:** Five small core CSS layers (`01-tokens.css`–`05-botanical-dark.css`) are bundled once (`tkwa-core`), while ten optional CSS modules under `assets/css/modules/` (`botanical.css`, `paper.css`, `spotlight.css`, `collapsibles.css`, `chroma.css`, `gallery.css`, `reading-modes.css`, `pdf-reader.css`, `archive.css`, `search.css`) and optional JS modules (`email-obfuscation.js`, `collapsible-anchor.js`, `scroll-progress.js`, `search.js`) are emitted as individual SHA-384 fingerprinted assets strictly on pages that use them — so shared modules stay browser-cached across page navigations and unused modules emit 0 bytes.
-- **Smart Asymmetric Collapsibles:** `entry`, `collapsible`, and `spoiler` shortcodes estimate content height at build time.
+- **Naturalist-Book Micro-Ornaments & Smart Collapsibles:** `entry`, `collapsible`, and `spoiler` shortcodes estimate content height at build time and share one inline-SVG CSS-mask botanical grammar — Balanced Bud list bullets, dotted-leader Bud-Waist `+/−` toggles, Botanical Caret inline disclosures, and an Elongated Quatrefoil bottom-border colophon.
 - **Zero-JS Build-Time MathML:** Compiles `$...$`, `$$...$$`, `\(...\)`, and `\[...\]` into native HTML5 `<math>` at build time.
 - **Selective Icons & Local Font Embedding:** Ships 64 monochrome line SVG icons while only icons configured in `[params.social]` are embedded.
 
@@ -218,7 +218,7 @@ TKWA includes 64 monochrome line SVG icons and embeds **only** the keys you set 
 | `{{< collapsible id="..." title="..." label="Expand" >}}...{{< /collapsible >}}` | Named expandable `<details>` section |
 | `{{< spoiler "Heading" >}}...{{< /spoiler >}}` | Card-styled native `<details>` spoiler |
 | `{{< figure src="..." caption="..." width="..." >}}` | WebP-optimized figure with proportional dimensions |
-| `{{< pdf "file.pdf" "Document Title" >}}` | Embedded responsive `<object>` PDF viewer with desktop toolbar and graceful document-card fallback on phones/touch devices |
+| `{{< pdf "file.pdf" "Document Title" >}}` | Embedded responsive `<object>` PDF viewer with a leafy titlebar pill (clickable title, build-time size, minimal download icon) and graceful pill-only fallback on phones/touch devices |
 | `{{< email user="..." domain="..." >}}` | Base64-obfuscated mailto link with width reservation + `<noscript>` fallback |
 | `{{< person "id" "name\|url\|email\|obfus-email\|web" >}}` | Reads contact metadata from `data/people.yml` |
 | `{{< back "path#anchor" "label" >}}` | Clean contextual return link |

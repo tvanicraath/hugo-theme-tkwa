@@ -28,7 +28,7 @@
     {{- with $links }}<span class="entry-links">{{ . | $.Page.RenderString }}</span>{{ end -}}
     {{- if $innerRaw }}
     <details class="collapsible-details entry-details" style="{{ $timing | safeCSS }}">
-      <summary class="collapsible-summary">[{{ $label }}]</summary>
+      <summary class="collapsible-summary">{{ $label }}</summary>
       <div class="collapsible-content">
         <div class="collapsible-inner">
           {{- $innerHTML -}}
