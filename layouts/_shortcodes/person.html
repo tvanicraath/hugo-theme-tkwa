@@ -6,7 +6,13 @@
 {{- $id := .Get 0 | default "" -}}
 {{- $mode := .Get 1 | default "web" -}}
 {{- $person := "" -}}
-{{- with hugo.Data.people -}}
+{{- $people := false -}}
+{{- if ge hugo.Version "0.156.0" -}}
+  {{- $people = hugo.Data.people -}}
+{{- else -}}
+  {{- $people = site.Data.people -}}
+{{- end -}}
+{{- with $people -}}
   {{- $person = index . $id -}}
 {{- end -}}
 
