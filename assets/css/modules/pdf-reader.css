@@ -23,7 +23,7 @@
   font-style: normal !important;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  border-radius: 16px 4px 16px 16px;
+  border-radius: var(--radius-leaf);
   transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
 }
 
@@ -76,13 +76,14 @@
   color: var(--accent-primary);
 }
 
-.pdf-reader-file {
+.pdf-reader-size {
+  display: none;
   font-family: var(--font-mono);
   font-size: 0.73rem;
   letter-spacing: 0.02em;
   color: var(--text-muted);
   opacity: 0.85;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 
 .pdf-reader-download {
@@ -121,7 +122,7 @@
   width: 100%;
   height: min(85vh, 1000px);
   border: 1px solid var(--border-subtle);
-  border-radius: 16px 4px 16px 16px;
+  border-radius: var(--radius-leaf);
   background: var(--bg-elevated);
   overflow: hidden;
 }
@@ -131,9 +132,17 @@
   display: none;
 }
 
+.pdf-reader--no-embed .pdf-reader-size {
+  display: inline;
+}
+
 @media (max-width: 767px), (pointer: coarse) {
   .pdf-reader-object {
     display: none;
+  }
+
+  .pdf-reader-size {
+    display: inline;
   }
 
   .pdf-reader-bar {

@@ -19,7 +19,7 @@
   padding: 0.5rem;
   margin-bottom: 0.55rem;
   background: var(--bg-elevated);
-  border: 4px solid var(--spotlight-image-border);
+  border: 2px solid var(--spotlight-image-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--spotlight-image-shadow);
   max-width: 100%;
@@ -31,7 +31,7 @@
   width: auto;
   height: auto;
   object-fit: contain;
-  border-radius: calc(var(--radius-lg) - 6px);
+  border-radius: calc(var(--radius-lg) - 8px);
 }
 
 .spotlight-heading {
@@ -257,7 +257,7 @@ a.credit-card-name::after {
   gap: 0.35rem;
   padding: 0.1rem 0.55rem 0.1rem 0.22rem;
   margin: 0 0.12rem;
-  border-radius: 14px 4px 14px 14px;
+  border-radius: var(--radius-leaf);
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   vertical-align: middle;

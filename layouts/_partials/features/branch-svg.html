@@ -95,13 +95,13 @@
   <g class="botanical-bud botanical-bud--{{ $budIdx }}" style="transform-origin:{{ printf "%.1fpx %.1fpx" $ax $ay }}">
     <g transform="translate({{ printf "%.1f %.1f" $ax $ay }}) rotate({{ $leaf.ang }}) scale({{ $leaf.sc }})">
       <path d="M0 0C12-11 29-10 42 0 29 10 12 11 0 0Z" fill="{{ $leaf.fill }}" opacity=".9"/>
-      <path d="M1 0Q19-1 35 0" stroke="#f7fafc" stroke-width=".9" stroke-linecap="round" opacity=".55"/>
+      <path d="M1 0Q19-1 35 0" stroke="#f9faf7" stroke-width=".9" stroke-linecap="round" opacity=".55"/>
     </g>
   </g>
     {{- else }}
   <g transform="translate({{ printf "%.1f %.1f" $ax $ay }}) rotate({{ $leaf.ang }}) scale({{ $leaf.sc }})">
     <path d="M0 0C13-12 31-11 45 0 31 11 13 12 0 0Z" fill="{{ $leaf.fill }}" opacity=".9"/>
-    <path d="M1 0Q20-1 38 0" stroke="#f7fafc" stroke-width=".9" stroke-linecap="round" opacity=".55"/>
+    <path d="M1 0Q20-1 38 0" stroke="#f9faf7" stroke-width=".9" stroke-linecap="round" opacity=".55"/>
   </g>
     {{- end }}
   {{- end }}

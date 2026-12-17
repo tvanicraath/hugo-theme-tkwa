@@ -53,6 +53,10 @@
   align-items: baseline;
 }
 
+.archive-year-group .archive-entry {
+  grid-template-columns: minmax(2.85rem, auto) minmax(0, 1fr);
+}
+
 .archive-date {
   font-family: var(--font-serif);
   font-size: var(--step--1);

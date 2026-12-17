@@ -1,9 +1,10 @@
 {{- /*
   TKWA Shortcode: pdf
   Minimalist botanical-plate PDF viewer: floating leafy titlebar pill (matching
-  search & credit pills) with clickable serif title, build-time file size, and a
-  minimal down-arrow-with-baseline download icon, paired with a leaf-nodded <object>.
-  Collapses cleanly to just the pill on mobile / touch / non-PDF browsers.
+  search & credit pills) with clickable serif title and a minimal
+  down-arrow-with-baseline download icon, paired with a leaf-nodded <object>.
+  Collapses cleanly to just the pill (with build-time file size) on mobile /
+  touch / non-PDF browsers.
   Usage: {{< pdf "document.pdf" >}} or {{< pdf src="document.pdf" title="CV" >}}
 */ -}}
 {{- $src := "" -}}
@@ -40,12 +41,8 @@
   <figcaption class="pdf-reader-bar">
     <div class="pdf-reader-info">
       <a class="pdf-reader-title" href="{{ $resolved }}" target="_blank" rel="noopener" title="Open {{ $label }} in new tab">{{ $label }}</a>
-      {{- if or (ne $label $file) $sizeLabel }}
-      <span class="pdf-reader-file">
-        {{- if ne $label $file }}{{ $file }}{{ end -}}
-        {{- if and (ne $label $file) $sizeLabel }} · {{ end -}}
-        {{- with $sizeLabel }}{{ . }}{{ end -}}
-      </span>
+      {{- with $sizeLabel }}
+      <span class="pdf-reader-size">{{ . }}</span>
       {{- end }}
     </div>
     <a class="pdf-reader-download icon" href="{{ $resolved }}" download title="Download {{ $file }}" aria-label="Download {{ $file }}">
@@ -59,7 +56,7 @@
 
   <object class="pdf-reader-object" data="{{ $resolved }}" type="application/pdf" aria-label="{{ $label }}">
     <div class="pdf-reader-fallback">
-      <p>Inline preview unavailable — <a href="{{ $resolved }}" target="_blank" rel="noopener">open {{ $file }} ↗</a></p>
+      <p>Inline preview unavailable — <a href="{{ $resolved }}" target="_blank" rel="noopener">open {{ $file }} ↗</a>{{- with $sizeLabel }} ({{ . }}){{ end -}}</p>
     </div>
   </object>
 </figure>

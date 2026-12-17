@@ -7,12 +7,12 @@
   color-scheme: light dark;
 
   /* --- Light Archive Surfaces --- */
-  --bg-page: #f7fafc;
+  --bg-page: #f9faf7;
   --bg-card: #ebf5f2;
   --bg-elevated: #ffffff;
   --bg-code: #edf6f4;
   --bg-hover: #e6fbf0;
-  --bg-glass: rgba(247, 250, 252, 0.85);
+  --bg-glass: rgba(249, 250, 247, 0.85);
   --bg-mark: #d8f1eb;
   --bg-table-head: #edf7f5;
 
@@ -37,8 +37,8 @@
   --border-hairline: rgba(1, 81, 58, 0.14);
   --shadow-sm: 0 1px 2px rgba(2, 60, 44, 0.06);
   --shadow-md: 0 6px 20px rgba(2, 60, 44, 0.08);
-  --spotlight-image-border: #111815;
-  --spotlight-image-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  --spotlight-image-border: var(--border-strong);
+  --spotlight-image-shadow: 0 8px 24px rgba(2, 60, 44, 0.12);
 
   /* --- Text Selection --- */
   --selection-bg: #2c726e;
@@ -79,6 +79,8 @@
   --radius-md: 8px;
   --radius-lg: 14px;
   --radius-pill: 999px;
+  --radius-leaf: 16px 4px 16px 16px;
+  --radius-leaf-sm: 12px 3px 12px 12px;
 
   /* --- Tactile Underlay Tokens --- */
   --botanical-opacity: 0.06;

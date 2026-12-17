@@ -94,8 +94,7 @@
   }
 
   .site-sidebar {
-    position: sticky;
-    top: var(--shell-pad-block);
+    position: relative;
     justify-self: end;
     width: 100%;
     max-width: 24rem;
@@ -117,11 +116,11 @@
   }
 }
 
-/* Keep aside comfortably pinned near viewport bottom on tall screens */
-@media (min-width: 768px) and (min-height: 680px) {
-  .site-aside {
+/* Keep sidebar sticky only when the viewport is tall enough to clear the aside cleanly */
+@media (min-width: 768px) and (min-height: 860px) {
+  .site-sidebar {
     position: sticky;
-    bottom: var(--shell-pad-block);
+    top: var(--shell-pad-block);
   }
 }
 

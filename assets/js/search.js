@@ -124,13 +124,52 @@ if (input && resultsEl) {
     search(e.target.value);
   });
 
-  input.addEventListener("keydown", (e) => {
+  const escTarget = boxEl || input;
+  escTarget.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       input.value = "";
       syncClear();
       resultsEl.textContent = "";
-      input.blur();
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+      return;
     }
+
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      const links = Array.from(resultsEl.querySelectorAll(".search-result-link"));
+      if (!links.length) return;
+      e.preventDefault();
+      const idx = links.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") {
+        const next = idx < 0 || idx === links.length - 1 ? links[0] : links[idx + 1];
+        next.focus();
+      } else if (idx === 0) {
+        input.focus();
+      } else {
+        const prev = idx < 0 ? links[links.length - 1] : links[idx - 1];
+        prev.focus();
+      }
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey || e.isComposing) {
+      return;
+    }
+    const target = e.target;
+    if (
+      target instanceof HTMLElement &&
+      (target.isContentEditable ||
+        target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
+        target.tagName === "SELECT")
+    ) {
+      return;
+    }
+    e.preventDefault();
+    input.focus();
+    input.select();
   });
 
   if (clearBtn) {
