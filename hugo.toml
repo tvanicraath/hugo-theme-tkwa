@@ -4,8 +4,7 @@
 
 [module]
   [module.hugoVersion]
-    extended = true
-    min = "0.166.0"
+    min = "0.170.0"
 
 [minify]
   minifyOutput = true
