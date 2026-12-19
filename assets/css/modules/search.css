@@ -13,7 +13,7 @@
 .site-sidebar[data-mobile-align="center"] .search-box { margin-inline: auto; }
 .site-sidebar[data-mobile-align="right"] .search-box { margin-left: auto; margin-right: 0; }
 
-@media (min-width: 768px) {
+@media (min-width: 860px) {
   .site-sidebar[data-align="left"] .search-box { margin-left: 0; margin-right: auto; }
   .site-sidebar[data-align="center"] .search-box { margin-inline: auto; }
   .site-sidebar[data-align="right"] .search-box { margin-left: auto; margin-right: 0; }
@@ -148,7 +148,7 @@
 }
 
 /* Gently fade the aside while search results are open so icons never peek around the popover */
-@media (min-width: 768px) {
+@media (min-width: 860px) {
   .site-aside {
     transition: opacity var(--dur-fast) ease;
   }

@@ -9,7 +9,16 @@
   margin: var(--space-md) 0;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-leaf);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color var(--dur-fast) ease;
+}
+
+.pdf-reader:has(.pdf-reader-bar:hover) {
+  border-color: var(--accent-icon);
 }
 
 .pdf-reader-bar {
@@ -18,17 +27,11 @@
   justify-content: space-between;
   gap: 0.5rem 0.9rem;
   margin: 0 !important;
-  padding: 0.42rem 0.55rem 0.42rem 0.95rem;
+  padding: 0.44rem 0.55rem 0.44rem 0.95rem;
   text-align: left !important;
   font-style: normal !important;
   background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-leaf);
-  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
-}
-
-.pdf-reader-bar:hover {
-  border-color: var(--accent-icon);
+  transition: background-color var(--dur-fast) ease;
 }
 
 .pdf-reader-info {
@@ -121,10 +124,9 @@
   display: block;
   width: 100%;
   height: min(85vh, 1000px);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-leaf);
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
-  overflow: hidden;
 }
 
 /* Mobile, touch devices, or browsers reporting no inline PDF viewer */

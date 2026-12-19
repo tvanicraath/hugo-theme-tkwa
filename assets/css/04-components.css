@@ -114,7 +114,7 @@
   color: var(--accent-secondary-hover);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 860px) {
   .site-nav-list {
     flex-direction: column;
     align-items: var(--sb-align, flex-end);
@@ -205,8 +205,10 @@ html[data-theme="dark"] .theme-toggle .theme-toggle-thumb,
   gap: 0.55rem;
 }
 
-.social-links--stacked {
-  max-width: 10.5rem;
+@media (min-width: 860px) {
+  .social-links--stacked {
+    max-width: 10.5rem;
+  }
 }
 
 .social-link {

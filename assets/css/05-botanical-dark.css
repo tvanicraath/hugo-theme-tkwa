@@ -46,6 +46,30 @@ html[data-theme="dark"] {
   --paper-blend: screen;
 }
 
+/* Soften bright-backed portraits, emblems, and illustrations against dark paper */
+html[data-theme="dark"] .profile-image,
+html[data-theme="dark"] .spotlight-cover img,
+html[data-theme="dark"] .c-rich-text img {
+  filter: brightness(0.92);
+}
+
+html[data-theme="dark"] .credit-card-avatar {
+  filter: brightness(0.92) saturate(0.8) contrast(1.03);
+}
+
+html[data-theme="dark"] .credit-card--linked:has(a:hover) .credit-card-avatar,
+html[data-theme="dark"] .credit-card--linked:has(a:focus-visible) .credit-card-avatar {
+  filter: brightness(0.98) saturate(1) contrast(1);
+}
+
+html[data-theme="dark"] .credit-pill-avatar {
+  filter: brightness(0.92) saturate(0.84);
+}
+
+html[data-theme="dark"] .credit-pill:hover .credit-pill-avatar {
+  filter: brightness(0.98) saturate(1);
+}
+
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) {
     --bg-page: #141a16;
@@ -88,5 +112,28 @@ html[data-theme="dark"] {
     --botanical-filter: brightness(1.65) saturate(0.75);
     --paper-opacity: 0.075;
     --paper-blend: screen;
+  }
+
+  html:not([data-theme="light"]) .profile-image,
+  html:not([data-theme="light"]) .spotlight-cover img,
+  html:not([data-theme="light"]) .c-rich-text img {
+    filter: brightness(0.92);
+  }
+
+  html:not([data-theme="light"]) .credit-card-avatar {
+    filter: brightness(0.92) saturate(0.8) contrast(1.03);
+  }
+
+  html:not([data-theme="light"]) .credit-card--linked:has(a:hover) .credit-card-avatar,
+  html:not([data-theme="light"]) .credit-card--linked:has(a:focus-visible) .credit-card-avatar {
+    filter: brightness(0.98) saturate(1) contrast(1);
+  }
+
+  html:not([data-theme="light"]) .credit-pill-avatar {
+    filter: brightness(0.92) saturate(0.84);
+  }
+
+  html:not([data-theme="light"]) .credit-pill:hover .credit-pill-avatar {
+    filter: brightness(0.98) saturate(1);
   }
 }

@@ -3,7 +3,7 @@ title = "Works & Publications"
 description = "Selected monographs, prints, and algorithmic studies."
 +++
 
-Selected works demonstrating the universal `entry` card, deep-linkable `#id` auto-expansion (try linking directly to `#bezier-botany`), `collapsible`, and `spoiler` shortcodes.
+Selected works demonstrating the universal `entry` card, deep-linkable `#id` auto-expansion (try linking directly to `#bezier-botany`), and `spoiler` shortcodes.
 
 {{< entry id="bezier-botany" title="Exact De Casteljau Subdivision for Parametric Corner Flora" meta="Sora Takahashi and Mina Lindqvist" links="Monograph 2026 · [Folio IV](field-notes/) · [Notes](../notes/botanical-systems/)" label="abstract" >}}
 Given a quadratic Bézier stem $Q(t) = (1-t)^2 P_0 + 2t(1-t) P_1 + t^2 P_2$, subdividing at $t_b$ yields an exact sub-curve terminating cleanly at the final base leaf with zero numerical drift.

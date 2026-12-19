@@ -69,8 +69,7 @@ and quiet web archivist."""
   [params.social]
     github = "https://github.com/tvanicraath/hugo-theme-tkwa"
     mastodon = "https://mathstodon.xyz/@example"
-    orcid = "https://orcid.org/0000-0000-0000-0000"
-    bluesky = "https://bsky.app/profile/example.org"
+    googlescholar = "https://scholar.google.com/citations?user=t0yrrzQAAAAJ"
     mail = "sora@example.org"
 
 [[menu.main]]

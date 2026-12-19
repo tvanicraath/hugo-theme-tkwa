@@ -517,7 +517,7 @@ math[display="block"] {
   margin-bottom: var(--space-lg);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 859px) {
   .page-header[data-mobile-title="hide"] {
     position: absolute;
     width: 1px;

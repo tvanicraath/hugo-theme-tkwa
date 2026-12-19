@@ -72,7 +72,7 @@
 {{- if eq (len $valid) 0 -}}{{- return -}}{{- end -}}
 {{- $valid = sort $valid "key" -}}
 
-<div class="social-links{{ if gt (len $valid) 4 }} social-links--stacked{{ end }}" aria-label="Social links">
+<div class="social-links{{ if gt (len $valid) 5 }} social-links--stacked{{ end }}" aria-label="Social links">
   {{- range $item := $valid -}}
     {{- $href := $item.url -}}
     {{- if and (eq $item.key "mail") (not (hasPrefix $href "mailto:")) -}}

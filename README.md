@@ -2,7 +2,9 @@
 
 **TKWA** is a lean, zero-dependency Hugo theme (**Hugo Extended v0.166+**) inspired by [Tokiwa](https://github.com/heyeshuang/hugo-theme-tokiwa) and designed for academics, writers, photographers, and more. It runs on native Hugo Pipes, CSS custom properties, semantic HTML5 `<details>` disclosures, and build-time MathML (`transform.ToMath`) with zero external runtime dependencies.
 
-![TKWA Theme Preview](images/screenshot.png)
+| Light Archive | Botanical Dark |
+| :---: | :---: |
+| ![TKWA Light Archive](images/screenshot.png) | ![TKWA Botanical Dark](images/screenshot-dark.png) |
 
 
 ## Highlights
@@ -87,12 +89,12 @@ Feature maps (`[branch]`, `[paper]`) deep-merge property by property — overrid
 | `showAttribution` | `true` | Show attribution line in aside |
 | `spacing` | `"default"` | Density rhythm: `"compact"`, `"default"`, or `"relaxed"` |
 | `readingMode` | `"default"` | `"default"` (sans prose) or `"book"` (serif monograph prose with hyphenation) |
-| `mobileTitle` | `"auto"` | Mobile (`< 768px`) page title visibility: `"auto"` hides titles already highlighted in the main nav (keeps subpage titles visible), `true`/`"show"` always shows, `false`/`"hide"` always hides |
+| `mobileTitle` | `"auto"` | Mobile (`< 860px`) page title visibility: `"auto"` hides titles already highlighted in the main nav (keeps subpage titles visible), `true`/`"show"` always shows, `false`/`"hide"` always hides |
 | `sidebar` | auto | `"profile"` or `"spotlight"` shorthand (auto-activates `"spotlight"` when `cover` or `heading` is set), or a `[sidebar]` table (`mode`, `align`, `mobileAlign`, `imageAlign`, `mobileImageAlign`) |
 | `statusTitle` | `"Status"` | Heading above `status` in spotlight sidebars (e.g. `"Updates"`, `"Season"`, `"Tour"`) |
 | `notFoundHeading` | `"404 — Page Not Found"` | Custom 404 heading |
 | `notFoundText` | `"The requested page could not be found."` | Custom 404 body |
-| `search` | `false` | Client-side search via `/index.json` |
+| `search` | `false` | Client-side search via `/index.json` (keyboard navigation via `/`, `Escape`, and Arrow keys) |
 | `custom_css` | `[]` | Extra stylesheet paths (site-wide or page front matter) |
 
 ### Sidebar Options (`[sidebar]` / `[params.sidebar]`)
@@ -101,8 +103,8 @@ Feature maps (`[branch]`, `[paper]`) deep-merge property by property — overrid
 | Key | Default | Values / Notes |
 | :--- | :--- | :--- |
 | `mode` | auto | `"profile"` or `"spotlight"` (auto-switches to `"spotlight"` when `cover` or `heading` is set) |
-| `align` | `"right"` (`profile`) / `"center"` (`spotlight`) | Desktop sidebar alignment (`>= 768px`): `"left"`, `"center"`, or `"right"` |
-| `mobileAlign` | `"center"` | Small-screen single-column alignment (`< 768px`): `"left"`, `"center"`, or `"right"` |
+| `align` | `"right"` (`profile`) / `"center"` (`spotlight`) | Desktop sidebar alignment (`>= 860px`): `"left"`, `"center"`, or `"right"` |
+| `mobileAlign` | `"center"` | Small-screen single-column alignment (`< 860px`): `"left"`, `"center"`, or `"right"` |
 | `imageAlign` | inherits `align` | Optional desktop override for only the profile photo / spotlight cover (`"left"`, `"center"`, `"right"`) |
 | `mobileImageAlign` | inherits `mobileAlign` | Optional small-screen override for only the profile photo / spotlight cover (`"left"`, `"center"`, `"right"`) |
 
@@ -218,7 +220,7 @@ TKWA includes 64 monochrome line SVG icons and embeds **only** the keys you set 
 | `{{< collapsible id="..." title="..." label="Expand" >}}...{{< /collapsible >}}` | Named expandable `<details>` section |
 | `{{< spoiler "Heading" >}}...{{< /spoiler >}}` | Card-styled native `<details>` spoiler |
 | `{{< figure src="..." caption="..." width="..." >}}` | WebP-optimized figure with proportional dimensions |
-| `{{< pdf "file.pdf" "Document Title" >}}` | Embedded responsive `<object>` PDF viewer with a leafy titlebar pill (clickable title, build-time size, minimal download icon) and graceful pill-only fallback on phones/touch devices |
+| `{{< pdf "file.pdf" "Document Title" >}}` | Embedded responsive `<object>` PDF viewer in a unified leafy frame (flush clickable titlebar + minimal download icon), collapsing to a compact pill with build-time file size on phones/touch devices |
 | `{{< email user="..." domain="..." >}}` | Base64-obfuscated mailto link with width reservation + `<noscript>` fallback |
 | `{{< person "id" "name\|url\|email\|obfus-email\|web" >}}` | Reads contact metadata from `data/people.yml` |
 | `{{< back "path#anchor" "label" >}}` | Clean contextual return link |
