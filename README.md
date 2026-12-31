@@ -14,7 +14,7 @@
 - **Customizable Botanical Branches (`[branch]`):** Parametric inline SVG corner branches whose visibility, corners (`position`), base leaf count (`leaves`), responsive size (`size`), scroll growth (`growth`), and unfurling tip buds (`buds`) cascade with natural overrides across site, section, page type, folder, and individual pages.
 - **Cotton Rag Paper Grain (`[paper]`):** Tiled SVG `<feTurbulence>` texture (`cotton`, `laid`, or `fine` presets) with theme-aware `multiply` / `screen` blending so type feels pressed into paper rather than lit on glass.
 - **Botanical Light & Dark Themes:** Discreet top-right sun/moon switch with (`localStorage` + `prefers-color-scheme`) and No-JS `@media (prefers-color-scheme: dark)` support.
-- **Tree-Shaken, Cache-Friendly Per-Page CSS & JS Modules:** Five small core CSS layers (`01-tokens.css`–`05-botanical-dark.css`) are bundled once (`tkwa-core`), while ten optional CSS modules under `assets/css/modules/` (`botanical.css`, `paper.css`, `spotlight.css`, `collapsibles.css`, `chroma.css`, `gallery.css`, `reading-modes.css`, `pdf-reader.css`, `archive.css`, `search.css`) and optional JS modules (`email-obfuscation.js`, `collapsible-anchor.js`, `scroll-progress.js`, `search.js`) are emitted as individual SHA-384 fingerprinted assets strictly on pages that use them — so shared modules stay browser-cached across page navigations and unused modules emit 0 bytes.
+- **Tree-Shaken, Cache-Friendly Per-Page CSS & JS Modules:** Five small core CSS layers (`01-tokens.css`–`05-botanical-dark.css`) are bundled once (`tkwa-core`), while ten optional CSS modules under `assets/css/modules/` (`botanical.css`, `paper.css`, `spotlight.css`, `collapsibles.css`, `chroma.css`, `gallery.css`, `reading-modes.css`, `pdf-reader.css`, `archive.css`, `search.css`) and optional JS modules (`email-obfuscation.js`, `collapsible-anchor.js`, `scroll-progress.js`, `search.js`, `cover-lightbox.js`) are emitted as individual SHA-384 fingerprinted assets strictly on pages that use them — so shared modules stay browser-cached across page navigations and unused modules emit 0 bytes.
 - **Naturalist-Book Micro-Ornaments & Smart Collapsibles:** `entry`, `collapsible`, and `spoiler` shortcodes estimate content height at build time and share one inline-SVG CSS-mask botanical grammar — 6-petal Florette list bullets, dotted-leader Bud-Waist `+/−` toggles, Botanical Caret inline disclosures, and an Elongated Quatrefoil bottom-border colophon.
 - **Zero-JS Build-Time MathML:** Compiles `$...$`, `$$...$$`, `\(...\)`, and `\[...\]` into native HTML5 `<math>` at build time.
 - **Selective Icons & Local Font Embedding:** Ships 64 monochrome line SVG icons while only icons configured in `[params.social]` are embedded.
@@ -90,7 +90,7 @@ Feature maps (`[branch]`, `[paper]`) deep-merge property by property — overrid
 | `spacing` | `"default"` | Density rhythm: `"compact"`, `"default"`, or `"relaxed"` |
 | `readingMode` | `"default"` | `"default"` (sans prose) or `"book"` (serif monograph prose with hyphenation) |
 | `mobileTitle` | `"auto"` | Mobile (`< 860px`) page title visibility: `"auto"` hides titles already highlighted in the main nav (keeps subpage titles visible), `true`/`"show"` always shows, `false`/`"hide"` always hides |
-| `sidebar` | auto | `"profile"` or `"spotlight"` shorthand (auto-activates `"spotlight"` when `cover` or `heading` is set), or a `[sidebar]` table (`mode`, `align`, `mobileAlign`, `imageAlign`, `mobileImageAlign`) |
+| `sidebar` | auto | `"profile"` or `"spotlight"` shorthand (auto-activates `"spotlight"` when `cover` or `heading` is set), or a `[sidebar]` table (`mode`, `align`, `mobileAlign`, `imageAlign`, `mobileImageAlign`, `sticky`) |
 | `statusTitle` | `"Status"` | Heading above `status` in spotlight sidebars (e.g. `"Updates"`, `"Season"`, `"Tour"`) |
 | `notFoundHeading` | `"404 — Page Not Found"` | Custom 404 heading |
 | `notFoundText` | `"The requested page could not be found."` | Custom 404 body |
@@ -107,6 +107,7 @@ Feature maps (`[branch]`, `[paper]`) deep-merge property by property — overrid
 | `mobileAlign` | `"center"` | Small-screen single-column alignment (`< 860px`): `"left"`, `"center"`, or `"right"` |
 | `imageAlign` | inherits `align` | Optional desktop override for only the profile photo / spotlight cover (`"left"`, `"center"`, `"right"`) |
 | `mobileImageAlign` | inherits `mobileAlign` | Optional small-screen override for only the profile photo / spotlight cover (`"left"`, `"center"`, `"right"`) |
+| `sticky` | `false` | `true` or `false` — keeps the sidebar sticky while scrolling on desktop (`>= 860px`); also accepts `sticky` / `sidebarSticky` flat aliases |
 
 ```toml
 [params.sidebar]

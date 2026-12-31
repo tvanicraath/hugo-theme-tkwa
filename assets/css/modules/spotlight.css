@@ -23,6 +23,29 @@
   border-radius: var(--radius-lg);
   box-shadow: var(--spotlight-image-shadow);
   max-width: 100%;
+  transition:
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.spotlight-cover:has(.spotlight-cover-trigger:hover),
+.spotlight-cover:has(.spotlight-cover-trigger:focus-visible) {
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-md), 0 0 0 3px var(--bg-hover);
+  transform: translateY(-1px);
+}
+
+.spotlight-cover-trigger {
+  display: inline-flex;
+  line-height: 0;
+  cursor: zoom-in;
+  border-radius: calc(var(--radius-lg) - 8px);
+}
+
+.spotlight-cover-trigger:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
 }
 
 .spotlight-cover img {
@@ -32,6 +55,123 @@
   height: auto;
   object-fit: contain;
   border-radius: calc(var(--radius-lg) - 8px);
+}
+
+/* --- Native <dialog> Cover Lightbox --- */
+html:has(dialog.tkwa-lightbox[open]) {
+  overflow: hidden;
+}
+
+@keyframes tkwa-lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+dialog.tkwa-lightbox {
+  padding: 0;
+  border: 0;
+  margin: auto;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+
+dialog.tkwa-lightbox[open] {
+  animation: tkwa-lightbox-in 200ms var(--ease-out);
+}
+
+dialog.tkwa-lightbox::backdrop {
+  background: rgba(16, 26, 21, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.tkwa-lightbox-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.5rem, 1.5vw, 0.85rem);
+  background: var(--bg-elevated);
+  border: 2px solid var(--spotlight-image-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+.tkwa-lightbox-img {
+  display: block;
+  max-width: min(calc(100vw - 3.5rem), 1280px);
+  max-height: calc(100dvh - 4rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: calc(var(--radius-lg) - 8px);
+}
+
+.tkwa-lightbox-close {
+  position: absolute;
+  top: -0.8rem;
+  right: -0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease;
+}
+
+.tkwa-lightbox-close:hover,
+.tkwa-lightbox-close:focus-visible {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--bg-hover);
+}
+
+.tkwa-lightbox-close svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  display: block;
+}
+
+html[data-theme="dark"] dialog.tkwa-lightbox::backdrop {
+  background: rgba(8, 12, 9, 0.82);
+}
+
+html[data-theme="dark"] .tkwa-lightbox-img {
+  filter: brightness(0.92);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) dialog.tkwa-lightbox::backdrop {
+    background: rgba(8, 12, 9, 0.82);
+  }
+
+  html:not([data-theme="light"]) .tkwa-lightbox-img {
+    filter: brightness(0.92);
+  }
+}
+
+@media print {
+  .tkwa-lightbox {
+    display: none !important;
+  }
 }
 
 .spotlight-heading {

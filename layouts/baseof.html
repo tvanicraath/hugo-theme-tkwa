@@ -22,7 +22,8 @@
   <div class="site-shell">
     <header class="site-sidebar" data-align="{{ $sb.align }}" data-mobile-align="{{ $sb.mobileAlign }}"
       {{- with $sb.imageAlign }} data-image-align="{{ . }}"{{ end -}}
-      {{- with $sb.mobileImageAlign }} data-mobile-image-align="{{ . }}"{{ end -}}>
+      {{- with $sb.mobileImageAlign }} data-mobile-image-align="{{ . }}"{{ end -}}
+      {{- if $sb.sticky }} data-sticky="true"{{ end -}}>
       {{- block "sidebar" . }}{{ partial "sidebar.html" . }}{{ end -}}
     </header>
 

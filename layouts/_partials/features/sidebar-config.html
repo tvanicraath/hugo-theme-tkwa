@@ -6,9 +6,10 @@
     - mobileAlign:      "left" | "center" | "right" (small screen single-col < 860px)
     - imageAlign:       optional override for photo/cover only on desktop
     - mobileImageAlign: optional override for photo/cover only on small screens
+    - sticky:           true | false (default false; sticky sidebar on desktop >= 860px)
 
   Supports both structured [sidebar] maps and flat keys (sidebar, sidebarAlign,
-  sidebarMobileAlign, sidebarImageAlign, sidebarMobileImageAlign).
+  sidebarMobileAlign, sidebarImageAlign, sidebarMobileImageAlign, sidebarSticky, sticky).
 */ -}}
 {{- $sources := .sources -}}
 {{- $page := .page -}}
@@ -43,6 +44,8 @@
       (dict "src" "sidebarmobilealign"      "dst" "mobilealign")
       (dict "src" "sidebarimagealign"       "dst" "imagealign")
       (dict "src" "sidebarmobileimagealign" "dst" "mobileimagealign")
+      (dict "src" "sidebarsticky"           "dst" "sticky")
+      (dict "src" "sticky"                  "dst" "sticky")
     -}}
       {{- if and (not ($seen.Get $pair.dst)) (isset $src $pair.src) -}}
         {{- $vals.Set $pair.dst (lower (strings.TrimSpace (string (index $src $pair.src)))) -}}
@@ -84,10 +87,16 @@
   {{- $mobileImageAlign = "" -}}
 {{- end -}}
 
+{{- $sticky := false -}}
+{{- if $seen.Get "sticky" -}}
+  {{- $sticky = eq ($vals.Get "sticky" | default "") "true" -}}
+{{- end -}}
+
 {{- return (dict
   "mode" $mode
   "align" $align
   "mobileAlign" $mobileAlign
   "imageAlign" $imageAlign
   "mobileImageAlign" $mobileImageAlign
+  "sticky" $sticky
 ) -}}

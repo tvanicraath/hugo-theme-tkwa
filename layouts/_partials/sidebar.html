@@ -10,18 +10,30 @@
       {{- $raw := string . -}}
       {{- $img := partial "resolve-image.html" (dict "page" $ "src" $raw) -}}
       {{- $alt := $.Params.coverAlt | default ($.Params.heading | default $.Title | plainify) -}}
-      <div class="spotlight-cover">
-        {{- if $img -}}
-          {{- $sub := $img.MediaType.SubType -}}
-          {{- if or (eq $sub "svg") (eq $sub "gif") -}}
-            <img src="{{ $img.RelPermalink }}" alt="{{ $alt }}" decoding="async">
-          {{- else -}}
-            {{- $fit := $img.Fit "760x520 webp q82" -}}
-            <img src="{{ $fit.RelPermalink }}" width="{{ $fit.Width }}" height="{{ $fit.Height }}" alt="{{ $alt }}" decoding="async">
-          {{- end -}}
-        {{- else -}}
-          <img src="{{ $raw | relURL }}" alt="{{ $alt }}" decoding="async">
+      {{- $fullSrc := $raw | relURL -}}
+      {{- $fullW := 0 -}}
+      {{- $fullH := 0 -}}
+      {{- if $img -}}
+        {{- $fullSrc = $img.RelPermalink -}}
+        {{- if ne $img.MediaType.SubType "svg" -}}
+          {{- $fullW = $img.Width -}}
+          {{- $fullH = $img.Height -}}
         {{- end -}}
+      {{- end -}}
+      <div class="spotlight-cover">
+        <a class="spotlight-cover-trigger icon" href="{{ $fullSrc }}" data-lightbox-trigger aria-label="View full-size cover: {{ $alt }}"{{- if and (gt $fullW 0) (gt $fullH 0) }} data-full-width="{{ $fullW }}" data-full-height="{{ $fullH }}"{{- end }}>
+          {{- if $img -}}
+            {{- $sub := $img.MediaType.SubType -}}
+            {{- if or (eq $sub "svg") (eq $sub "gif") -}}
+              <img src="{{ $img.RelPermalink }}" alt="{{ $alt }}" decoding="async">
+            {{- else -}}
+              {{- $fit := $img.Fit "760x520 webp q82" -}}
+              <img src="{{ $fit.RelPermalink }}" width="{{ $fit.Width }}" height="{{ $fit.Height }}" alt="{{ $alt }}" decoding="async">
+            {{- end -}}
+          {{- else -}}
+            <img src="{{ $raw | relURL }}" alt="{{ $alt }}" decoding="async">
+          {{- end -}}
+        </a>
       </div>
     {{- end -}}
 

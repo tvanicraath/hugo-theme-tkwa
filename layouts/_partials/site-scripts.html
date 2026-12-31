@@ -29,3 +29,8 @@
   {{- $searchJS := resources.Get "js/search.js" | minify | fingerprint "sha384" -}}
 <script type="module" src="{{ $searchJS.RelPermalink }}" integrity="{{ $searchJS.Data.Integrity }}" crossorigin="anonymous"></script>
 {{- end -}}
+
+{{- if and (eq $cfg.sidebar "spotlight") .Params.cover -}}
+  {{- $lightboxJS := resources.Get "js/cover-lightbox.js" | minify | fingerprint "sha384" -}}
+<script src="{{ $lightboxJS.RelPermalink }}" integrity="{{ $lightboxJS.Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{- end -}}

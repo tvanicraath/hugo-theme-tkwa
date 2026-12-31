@@ -1,7 +1,7 @@
 /* ==========================================================================
    TKWA Core Layer 3: Responsive Two-Column CSS Grid Shell
    Mobile-first stack (sidebar -> main -> footer -> aside);
-   Desktop >= 860px asymmetric right-aligned sticky sidebar + 65ch measure.
+   Desktop >= 860px asymmetric right-aligned (opt-in sticky) sidebar + 65ch measure.
    ========================================================================== */
 
 .site-shell {
@@ -83,14 +83,19 @@
 
   .site-shell {
     grid-template-columns: minmax(230px, 1fr) minmax(0, var(--measure));
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: 1fr auto;
     grid-template-areas:
       "sidebar main"
-      "aside   main"
       "aside   footer";
     column-gap: clamp(2.25rem, 5vw, 4.75rem);
     row-gap: var(--space-md);
     align-items: start;
+  }
+
+  .site-shell:has(> .site-footer:empty) {
+    grid-template-areas:
+      "sidebar main"
+      "aside   main";
   }
 
   .site-sidebar {
@@ -99,6 +104,11 @@
     width: 100%;
     max-width: 24rem;
     text-align: var(--sb-text, right);
+  }
+
+  .site-sidebar[data-sticky="true"] {
+    position: sticky;
+    top: var(--shell-pad-block);
   }
 
   .site-main {
@@ -116,14 +126,6 @@
   }
 }
 
-/* Keep sidebar sticky only when the viewport is tall enough to clear the aside cleanly */
-@media (min-width: 860px) and (min-height: 860px) {
-  .site-sidebar {
-    position: sticky;
-    top: var(--shell-pad-block);
-  }
-}
-
 @media print {
   .site-shell {
     display: block;
@@ -132,6 +134,7 @@
   }
 
   .site-sidebar,
+  .site-sidebar[data-sticky="true"],
   .site-aside {
     position: static;
     text-align: left;
